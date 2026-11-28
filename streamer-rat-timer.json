@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-28T17:38:28.014Z",
+  "updatedAt": "2026-11-28T17:57:35.204Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-28T17:38:20.019Z",
-    "endedAt": "2026-11-28T17:38:28.013Z",
-    "reason": "rat-escape-found",
+    "startedAt": "2026-11-28T17:48:36.432Z",
+    "endedAt": "2026-11-28T17:57:35.204Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "gordallink",
       "zsales33",
@@ -44,20 +44,28 @@
     "observedChannels": [
       "gordallink"
     ],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedSpawnChannels": [
+      "gordallink"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "gordallink",
+        "messageAt": 1795888655097,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+      }
+    ],
     "observedRatMessages": [
       {
         "channel": "gordallink",
         "kind": "rattata-message",
-        "messageAt": 1795887507895,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "messageAt": 1795888655097,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       },
       {
         "channel": "gordallink",
-        "kind": "escape",
-        "messageAt": 1795887507895,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "kind": "spawn",
+        "messageAt": 1795888655097,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       }
     ],
     "monitorMs": 1440000,
@@ -109,24 +117,24 @@
   },
   "latest": {
     "channel": "gordallink",
-    "lastMessageAt": 1795887507895,
-    "expectedNextAt": 1795888707895,
-    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
+    "lastMessageAt": 1795888655097,
+    "expectedNextAt": 1795889915097,
+    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
     "streamStartedAt": "2026-11-28T12:38:34Z",
-    "source": "github-action-chat-escape",
-    "updatedAt": 1795887508013,
-    "persistedAt": 1795887508013
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1795888655203,
+    "persistedAt": 1795888655203
   },
   "timers": {
     "gordallink": {
       "channel": "gordallink",
-      "lastMessageAt": 1795887507895,
-      "expectedNextAt": 1795888707895,
-      "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
+      "lastMessageAt": 1795888655097,
+      "expectedNextAt": 1795889915097,
+      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
       "streamStartedAt": "2026-11-28T12:38:34Z",
-      "source": "github-action-chat-escape",
-      "updatedAt": 1795887508013,
-      "persistedAt": 1795887508013
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1795888655203,
+      "persistedAt": 1795888655203
     }
   }
 }
