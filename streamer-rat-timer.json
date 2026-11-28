@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-11-28T18:38:53.118Z",
+  "updatedAt": "2026-11-28T18:57:58.437Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-28T18:38:45.725Z",
-    "endedAt": "2026-11-28T18:38:53.118Z",
-    "reason": "rat-escape-found",
+    "startedAt": "2026-11-28T18:49:03.060Z",
+    "endedAt": "2026-11-28T18:57:58.437Z",
+    "reason": "rat-found",
     "candidateChannels": [
+      "cafeina54",
       "zsales33",
       "ailimm",
       "dragonslayerpiva",
       "adivorcio",
       "alasta_sz",
-      "cafeina54",
       "callmevitao_",
       "darkfen_",
       "dudabatistas",
@@ -38,25 +38,34 @@
       "xdaren_"
     ],
     "pstoryDropChannels": [
+      "cafeina54",
       "zsales33"
     ],
     "observedChannels": [
-      "zsales33"
+      "cafeina54"
     ],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedSpawnChannels": [
+      "cafeina54"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "cafeina54",
+        "messageAt": 1795892278309,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "zsales33",
+        "channel": "cafeina54",
         "kind": "rattata-message",
-        "messageAt": 1795891133001,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "messageAt": 1795892278309,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       },
       {
-        "channel": "zsales33",
-        "kind": "escape",
-        "messageAt": 1795891133001,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "channel": "cafeina54",
+        "kind": "spawn",
+        "messageAt": 1795892278309,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       }
     ],
     "monitorMs": 1440000,
@@ -107,16 +116,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "zsales33",
-    "lastMessageAt": 1795891133001,
-    "expectedNextAt": 1795892333001,
-    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
-    "streamStartedAt": "2026-11-28T15:15:59Z",
-    "source": "github-action-chat-escape",
-    "updatedAt": 1795891133118,
-    "persistedAt": 1795891133118
+    "channel": "cafeina54",
+    "lastMessageAt": 1795892278309,
+    "expectedNextAt": 1795893538309,
+    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+    "streamStartedAt": "2026-11-28T18:42:16Z",
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1795892278437,
+    "persistedAt": 1795892278437
   },
   "timers": {
+    "cafeina54": {
+      "channel": "cafeina54",
+      "lastMessageAt": 1795892278309,
+      "expectedNextAt": 1795893538309,
+      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+      "streamStartedAt": "2026-11-28T18:42:16Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1795892278437,
+      "persistedAt": 1795892278437
+    },
     "zsales33": {
       "channel": "zsales33",
       "lastMessageAt": 1795891133001,
@@ -125,17 +144,7 @@
       "streamStartedAt": "2026-11-28T15:15:59Z",
       "source": "github-action-chat-escape",
       "updatedAt": 1795891133118,
-      "persistedAt": 1795891133118
-    },
-    "gordallink": {
-      "channel": "gordallink",
-      "lastMessageAt": 1795888655097,
-      "expectedNextAt": 1795889915097,
-      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
-      "streamStartedAt": "2026-11-28T12:38:34Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1795888655203,
-      "persistedAt": 1795891125725
+      "persistedAt": 1795891743059
     }
   }
 }
