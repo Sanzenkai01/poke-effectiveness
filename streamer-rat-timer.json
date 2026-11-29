@@ -1,14 +1,15 @@
 {
-  "updatedAt": "2026-11-29T21:02:22.305Z",
+  "updatedAt": "2026-11-29T21:03:22.244Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-29T20:43:20.576Z",
-    "endedAt": "2026-11-29T21:02:22.305Z",
-    "reason": "rat-found",
+    "startedAt": "2026-11-29T21:02:53.529Z",
+    "endedAt": "2026-11-29T21:03:22.244Z",
+    "reason": "rat-escape-found",
     "candidateChannels": [
       "callmevitao_",
+      "sinxzyn",
       "zsales33",
       "lineashh",
       "adivorcio",
@@ -31,7 +32,6 @@
       "nazgulplayer",
       "okamiulv",
       "rinconnn",
-      "sinxzyn",
       "thigaartus",
       "uguettolitz",
       "vivihbecker",
@@ -39,33 +39,26 @@
     ],
     "pstoryDropChannels": [
       "callmevitao_",
+      "sinxzyn",
       "zsales33"
     ],
     "observedChannels": [
       "zsales33"
     ],
-    "observedSpawnChannels": [
-      "zsales33"
-    ],
-    "observedSpawns": [
-      {
-        "channel": "zsales33",
-        "messageAt": 1795986142157,
-        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
-      }
-    ],
+    "observedSpawnChannels": [],
+    "observedSpawns": [],
     "observedRatMessages": [
       {
         "channel": "zsales33",
         "kind": "rattata-message",
-        "messageAt": 1795986142157,
-        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+        "messageAt": 1795986202159,
+        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
       },
       {
         "channel": "zsales33",
-        "kind": "spawn",
-        "messageAt": 1795986142157,
-        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+        "kind": "escape",
+        "messageAt": 1795986202159,
+        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
       }
     ],
     "monitorMs": 1440000,
@@ -117,24 +110,24 @@
   },
   "latest": {
     "channel": "zsales33",
-    "lastMessageAt": 1795986142157,
-    "expectedNextAt": 1795987402157,
-    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+    "lastMessageAt": 1795986202159,
+    "expectedNextAt": 1795987402159,
+    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
     "streamStartedAt": "2026-11-29T13:51:56Z",
-    "source": "github-action-chat-spawn",
-    "updatedAt": 1795986142304,
-    "persistedAt": 1795986142304
+    "source": "github-action-chat-escape",
+    "updatedAt": 1795986202243,
+    "persistedAt": 1795986202243
   },
   "timers": {
     "zsales33": {
       "channel": "zsales33",
-      "lastMessageAt": 1795986142157,
-      "expectedNextAt": 1795987402157,
-      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+      "lastMessageAt": 1795986202159,
+      "expectedNextAt": 1795987402159,
+      "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
       "streamStartedAt": "2026-11-29T13:51:56Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1795986142304,
-      "persistedAt": 1795986142304
+      "source": "github-action-chat-escape",
+      "updatedAt": 1795986202243,
+      "persistedAt": 1795986202243
     }
   }
 }
