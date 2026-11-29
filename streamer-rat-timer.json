@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-29T19:01:35.743Z",
+  "updatedAt": "2026-11-29T19:02:35.739Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-29T18:52:15.886Z",
-    "endedAt": "2026-11-29T19:01:35.743Z",
-    "reason": "rat-found",
+    "startedAt": "2026-11-29T19:02:34.765Z",
+    "endedAt": "2026-11-29T19:02:35.738Z",
+    "reason": "rat-escape-found",
     "candidateChannels": [
       "cafeina54",
       "callmevitao_",
@@ -45,28 +45,20 @@
     "observedChannels": [
       "cafeina54"
     ],
-    "observedSpawnChannels": [
-      "cafeina54"
-    ],
-    "observedSpawns": [
-      {
-        "channel": "cafeina54",
-        "messageAt": 1795978895649,
-        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
-      }
-    ],
+    "observedSpawnChannels": [],
+    "observedSpawns": [],
     "observedRatMessages": [
       {
         "channel": "cafeina54",
         "kind": "rattata-message",
-        "messageAt": 1795978895649,
-        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+        "messageAt": 1795978955650,
+        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
       },
       {
         "channel": "cafeina54",
-        "kind": "spawn",
-        "messageAt": 1795978895649,
-        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+        "kind": "escape",
+        "messageAt": 1795978955650,
+        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
       }
     ],
     "monitorMs": 1440000,
@@ -118,24 +110,24 @@
   },
   "latest": {
     "channel": "cafeina54",
-    "lastMessageAt": 1795978895649,
-    "expectedNextAt": 1795980155649,
-    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+    "lastMessageAt": 1795978955650,
+    "expectedNextAt": 1795980155650,
+    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
     "streamStartedAt": "2026-11-29T18:25:17Z",
-    "source": "github-action-chat-spawn",
-    "updatedAt": 1795978895743,
-    "persistedAt": 1795978895743
+    "source": "github-action-chat-escape",
+    "updatedAt": 1795978955738,
+    "persistedAt": 1795978955738
   },
   "timers": {
     "cafeina54": {
       "channel": "cafeina54",
-      "lastMessageAt": 1795978895649,
-      "expectedNextAt": 1795980155649,
-      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+      "lastMessageAt": 1795978955650,
+      "expectedNextAt": 1795980155650,
+      "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
       "streamStartedAt": "2026-11-29T18:25:17Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1795978895743,
-      "persistedAt": 1795978895743
+      "source": "github-action-chat-escape",
+      "updatedAt": 1795978955738,
+      "persistedAt": 1795978955738
     },
     "dragonslayerpiva": {
       "channel": "dragonslayerpiva",
@@ -145,7 +137,7 @@
       "streamStartedAt": "2026-11-29T15:12:33Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1795976480475,
-      "persistedAt": 1795978335885
+      "persistedAt": 1795978954765
     }
   }
 }
