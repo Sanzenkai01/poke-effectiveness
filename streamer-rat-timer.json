@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-29T22:43:57.757Z",
+  "updatedAt": "2026-11-29T23:03:05.393Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-29T22:43:23.110Z",
-    "endedAt": "2026-11-29T22:43:57.757Z",
-    "reason": "rat-escape-found",
+    "startedAt": "2026-11-29T22:53:42.260Z",
+    "endedAt": "2026-11-29T23:03:05.393Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "okamiulv",
       "sinxzyn",
@@ -45,20 +45,28 @@
     "observedChannels": [
       "okamiulv"
     ],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedSpawnChannels": [
+      "okamiulv"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "okamiulv",
+        "messageAt": 1795993385261,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+      }
+    ],
     "observedRatMessages": [
       {
         "channel": "okamiulv",
         "kind": "rattata-message",
-        "messageAt": 1795992237644,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "messageAt": 1795993385261,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       },
       {
         "channel": "okamiulv",
-        "kind": "escape",
-        "messageAt": 1795992237644,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "kind": "spawn",
+        "messageAt": 1795993385261,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       }
     ],
     "monitorMs": 1440000,
@@ -110,34 +118,24 @@
   },
   "latest": {
     "channel": "okamiulv",
-    "lastMessageAt": 1795992237644,
-    "expectedNextAt": 1795993437644,
-    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
+    "lastMessageAt": 1795993385261,
+    "expectedNextAt": 1795994645261,
+    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
     "streamStartedAt": "2026-11-29T22:03:29Z",
-    "source": "github-action-chat-escape",
-    "updatedAt": 1795992237757,
-    "persistedAt": 1795992237757
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1795993385392,
+    "persistedAt": 1795993385392
   },
   "timers": {
     "okamiulv": {
       "channel": "okamiulv",
-      "lastMessageAt": 1795992237644,
-      "expectedNextAt": 1795993437644,
-      "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
+      "lastMessageAt": 1795993385261,
+      "expectedNextAt": 1795994645261,
+      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
       "streamStartedAt": "2026-11-29T22:03:29Z",
-      "source": "github-action-chat-escape",
-      "updatedAt": 1795992237757,
-      "persistedAt": 1795992237757
-    },
-    "zsales33": {
-      "channel": "zsales33",
-      "lastMessageAt": 1795989824389,
-      "expectedNextAt": 1795991024389,
-      "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
-      "streamStartedAt": "2026-11-29T13:51:56Z",
-      "source": "github-action-chat-escape",
-      "updatedAt": 1795989824504,
-      "persistedAt": 1795992203109
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1795993385392,
+      "persistedAt": 1795993385392
     }
   }
 }
