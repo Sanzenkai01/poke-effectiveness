@@ -1,17 +1,15 @@
 {
-  "updatedAt": "2026-11-30T00:24:31.775Z",
+  "updatedAt": "2026-11-30T00:43:39.287Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-30T00:24:01.847Z",
-    "endedAt": "2026-11-30T00:24:31.775Z",
-    "reason": "rat-escape-found",
+    "startedAt": "2026-11-30T00:34:19.495Z",
+    "endedAt": "2026-11-30T00:43:39.287Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "indypereira",
-      "okamiulv",
       "sinxzyn",
-      "zsales33",
       "ailimm",
       "xdaren_",
       "adivorcio",
@@ -32,34 +30,42 @@
       "loxastv",
       "nandoxd1996",
       "nazgulplayer",
+      "okamiulv",
       "rinconnn",
       "thigaartus",
       "uguettolitz",
-      "vivihbecker"
+      "vivihbecker",
+      "zsales33"
     ],
     "pstoryDropChannels": [
       "indypereira",
-      "okamiulv",
-      "sinxzyn",
-      "zsales33"
+      "sinxzyn"
     ],
     "observedChannels": [
       "indypereira"
     ],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedSpawnChannels": [
+      "indypereira"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "indypereira",
+        "messageAt": 1795999419175,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+      }
+    ],
     "observedRatMessages": [
       {
         "channel": "indypereira",
         "kind": "rattata-message",
-        "messageAt": 1795998271684,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "messageAt": 1795999419175,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       },
       {
         "channel": "indypereira",
-        "kind": "escape",
-        "messageAt": 1795998271684,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "kind": "spawn",
+        "messageAt": 1795999419175,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       }
     ],
     "monitorMs": 1440000,
@@ -111,34 +117,24 @@
   },
   "latest": {
     "channel": "indypereira",
-    "lastMessageAt": 1795998271684,
-    "expectedNextAt": 1795999471684,
-    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
+    "lastMessageAt": 1795999419175,
+    "expectedNextAt": 1796000679175,
+    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
     "streamStartedAt": "2026-11-30T00:07:55Z",
-    "source": "github-action-chat-escape",
-    "updatedAt": 1795998271775,
-    "persistedAt": 1795998271775
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1795999419286,
+    "persistedAt": 1795999419286
   },
   "timers": {
     "indypereira": {
       "channel": "indypereira",
-      "lastMessageAt": 1795998271684,
-      "expectedNextAt": 1795999471684,
-      "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
+      "lastMessageAt": 1795999419175,
+      "expectedNextAt": 1796000679175,
+      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
       "streamStartedAt": "2026-11-30T00:07:55Z",
-      "source": "github-action-chat-escape",
-      "updatedAt": 1795998271775,
-      "persistedAt": 1795998271775
-    },
-    "okamiulv": {
-      "channel": "okamiulv",
-      "lastMessageAt": 1795995860406,
-      "expectedNextAt": 1795997060406,
-      "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
-      "streamStartedAt": "2026-11-29T22:03:29Z",
-      "source": "github-action-chat-escape",
-      "updatedAt": 1795995860525,
-      "persistedAt": 1795998241846
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1795999419286,
+      "persistedAt": 1795999419286
     }
   }
 }
