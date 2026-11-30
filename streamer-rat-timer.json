@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-30T21:11:44.025Z",
+  "updatedAt": "2026-11-30T21:30:48.677Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-30T21:11:41.432Z",
-    "endedAt": "2026-11-30T21:11:44.025Z",
-    "reason": "rat-escape-found",
+    "startedAt": "2026-11-30T21:22:01.720Z",
+    "endedAt": "2026-11-30T21:30:48.676Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "cafeina54",
       "indypereira",
@@ -44,22 +44,30 @@
       "zsales33"
     ],
     "observedChannels": [
-      "cafeina54"
+      "indypereira"
     ],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedSpawnChannels": [
+      "indypereira"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "indypereira",
+        "messageAt": 1796074248584,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "cafeina54",
+        "channel": "indypereira",
         "kind": "rattata-message",
-        "messageAt": 1796073103926,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "messageAt": 1796074248584,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       },
       {
-        "channel": "cafeina54",
-        "kind": "escape",
-        "messageAt": 1796073103926,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "channel": "indypereira",
+        "kind": "spawn",
+        "messageAt": 1796074248584,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       }
     ],
     "monitorMs": 1440000,
@@ -110,16 +118,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "cafeina54",
-    "lastMessageAt": 1796073103926,
-    "expectedNextAt": 1796074303926,
-    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
-    "streamStartedAt": "2026-11-30T21:00:17Z",
-    "source": "github-action-chat-escape",
-    "updatedAt": 1796073104025,
-    "persistedAt": 1796073104025
+    "channel": "indypereira",
+    "lastMessageAt": 1796074248584,
+    "expectedNextAt": 1796075508584,
+    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+    "streamStartedAt": "2026-11-30T20:20:57Z",
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1796074248676,
+    "persistedAt": 1796074248676
   },
   "timers": {
+    "indypereira": {
+      "channel": "indypereira",
+      "lastMessageAt": 1796074248584,
+      "expectedNextAt": 1796075508584,
+      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+      "streamStartedAt": "2026-11-30T20:20:57Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1796074248676,
+      "persistedAt": 1796074248676
+    },
     "cafeina54": {
       "channel": "cafeina54",
       "lastMessageAt": 1796073103926,
@@ -128,17 +146,7 @@
       "streamStartedAt": "2026-11-30T21:00:17Z",
       "source": "github-action-chat-escape",
       "updatedAt": 1796073104025,
-      "persistedAt": 1796073104025
-    },
-    "indypereira": {
-      "channel": "indypereira",
-      "lastMessageAt": 1796073040996,
-      "expectedNextAt": 1796074300996,
-      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
-      "streamStartedAt": "2026-11-30T20:20:57Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1796073041094,
-      "persistedAt": 1796073101432
+      "persistedAt": 1796073721719
     }
   }
 }
