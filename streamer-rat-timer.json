@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-01T01:53:32.535Z",
+  "updatedAt": "2026-12-01T02:12:34.227Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-01T01:53:27.233Z",
-    "endedAt": "2026-12-01T01:53:32.535Z",
-    "reason": "rat-escape-found",
+    "startedAt": "2026-12-01T02:03:45.917Z",
+    "endedAt": "2026-12-01T02:12:34.227Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "adivorcio",
+      "dragonslayerpiva",
       "indypereira",
       "sinxzyn",
-      "dragonslayerpiva",
       "xdaren_",
       "ailimm",
       "alasta_sz",
@@ -39,26 +39,35 @@
     ],
     "pstoryDropChannels": [
       "adivorcio",
+      "dragonslayerpiva",
       "indypereira",
       "sinxzyn"
     ],
     "observedChannels": [
-      "sinxzyn"
+      "indypereira"
     ],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedSpawnChannels": [
+      "indypereira"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "indypereira",
+        "messageAt": 1796091154126,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "sinxzyn",
+        "channel": "indypereira",
         "kind": "rattata-message",
-        "messageAt": 1796090012439,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "messageAt": 1796091154126,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       },
       {
-        "channel": "sinxzyn",
-        "kind": "escape",
-        "messageAt": 1796090012439,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "channel": "indypereira",
+        "kind": "spawn",
+        "messageAt": 1796091154126,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       }
     ],
     "monitorMs": 1440000,
@@ -109,16 +118,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "sinxzyn",
-    "lastMessageAt": 1796090012439,
-    "expectedNextAt": 1796091212439,
-    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
-    "streamStartedAt": "2026-11-30T21:58:02Z",
-    "source": "github-action-chat-escape",
-    "updatedAt": 1796090012534,
-    "persistedAt": 1796090012534
+    "channel": "indypereira",
+    "lastMessageAt": 1796091154126,
+    "expectedNextAt": 1796092414126,
+    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+    "streamStartedAt": "2026-11-30T20:20:57Z",
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1796091154227,
+    "persistedAt": 1796091154227
   },
   "timers": {
+    "indypereira": {
+      "channel": "indypereira",
+      "lastMessageAt": 1796091154126,
+      "expectedNextAt": 1796092414126,
+      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+      "streamStartedAt": "2026-11-30T20:20:57Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1796091154227,
+      "persistedAt": 1796091154227
+    },
     "sinxzyn": {
       "channel": "sinxzyn",
       "lastMessageAt": 1796090012439,
@@ -127,17 +146,7 @@
       "streamStartedAt": "2026-11-30T21:58:02Z",
       "source": "github-action-chat-escape",
       "updatedAt": 1796090012534,
-      "persistedAt": 1796090012534
-    },
-    "indypereira": {
-      "channel": "indypereira",
-      "lastMessageAt": 1796089946508,
-      "expectedNextAt": 1796091206508,
-      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
-      "streamStartedAt": "2026-11-30T20:20:57Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1796089946597,
-      "persistedAt": 1796090007232
+      "persistedAt": 1796090625917
     }
   }
 }
