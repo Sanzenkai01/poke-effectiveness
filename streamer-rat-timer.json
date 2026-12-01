@@ -1,17 +1,16 @@
 {
-  "updatedAt": "2026-11-30T23:52:44.089Z",
+  "updatedAt": "2026-12-01T00:11:48.732Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-11-30T23:52:41.267Z",
-    "endedAt": "2026-11-30T23:52:44.089Z",
-    "reason": "rat-escape-found",
+    "startedAt": "2026-12-01T00:03:02.845Z",
+    "endedAt": "2026-12-01T00:11:48.732Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "cafeina54",
       "indypereira",
       "sinxzyn",
-      "vivihbecker",
       "dragonslayerpiva",
       "rinconnn",
       "adivorcio",
@@ -34,32 +33,40 @@
       "okamiulv",
       "thigaartus",
       "uguettolitz",
+      "vivihbecker",
       "xdaren_",
       "zsales33"
     ],
     "pstoryDropChannels": [
       "cafeina54",
       "indypereira",
-      "sinxzyn",
-      "vivihbecker"
+      "sinxzyn"
     ],
     "observedChannels": [
-      "cafeina54"
+      "indypereira"
     ],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedSpawnChannels": [
+      "indypereira"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "indypereira",
+        "messageAt": 1796083908622,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "cafeina54",
+        "channel": "indypereira",
         "kind": "rattata-message",
-        "messageAt": 1796082763988,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "messageAt": 1796083908622,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       },
       {
-        "channel": "cafeina54",
-        "kind": "escape",
-        "messageAt": 1796082763988,
-        "messageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez."
+        "channel": "indypereira",
+        "kind": "spawn",
+        "messageAt": 1796083908622,
+        "messageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥"
       }
     ],
     "monitorMs": 1440000,
@@ -110,16 +117,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "cafeina54",
-    "lastMessageAt": 1796082763988,
-    "expectedNextAt": 1796083963988,
-    "lastMessageText": "O Rattata selvagem escapou da batalha! 💨 Tente novamente na próxima vez.",
-    "streamStartedAt": "2026-11-30T21:00:17Z",
-    "source": "github-action-chat-escape",
-    "updatedAt": 1796082764089,
-    "persistedAt": 1796082764089
+    "channel": "indypereira",
+    "lastMessageAt": 1796083908622,
+    "expectedNextAt": 1796085168622,
+    "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+    "streamStartedAt": "2026-11-30T20:20:57Z",
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1796083908731,
+    "persistedAt": 1796083908731
   },
   "timers": {
+    "indypereira": {
+      "channel": "indypereira",
+      "lastMessageAt": 1796083908622,
+      "expectedNextAt": 1796085168622,
+      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
+      "streamStartedAt": "2026-11-30T20:20:57Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1796083908731,
+      "persistedAt": 1796083908731
+    },
     "cafeina54": {
       "channel": "cafeina54",
       "lastMessageAt": 1796082763988,
@@ -128,17 +145,7 @@
       "streamStartedAt": "2026-11-30T21:00:17Z",
       "source": "github-action-chat-escape",
       "updatedAt": 1796082764089,
-      "persistedAt": 1796082764089
-    },
-    "indypereira": {
-      "channel": "indypereira",
-      "lastMessageAt": 1796082701209,
-      "expectedNextAt": 1796083961209,
-      "lastMessageText": "Um Rattata selvagem apareceu segurando um item misterioso! Digite !battle para enfrentá-lo! 💥",
-      "streamStartedAt": "2026-11-30T20:20:57Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1796082701299,
-      "persistedAt": 1796082761267
+      "persistedAt": 1796083382845
     }
   }
 }
