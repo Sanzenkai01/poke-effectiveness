@@ -35,20 +35,15 @@
             var quickRouteMap = {
                 commands: './comandos',
                 'elemental-balls': './pokebolas',
-                respawns: './mapas',
                 'full-map': './mapa-completo',
                 fishing: './pescaria'
             };
             var routeMap = {
-                effectiveness: './tipos',
-                tipos: './tipos',
                 comandos: './comandos',
                 commands: './comandos',
                 pokebolas: './pokebolas',
                 'poke-bolas': './pokebolas',
                 'elemental-balls': './pokebolas',
-                mapas: './mapas',
-                respawns: './mapas',
                 'mapa-completo': './mapa-completo',
                 'full-map': './mapa-completo',
                 pescaria: './pescaria',
@@ -66,9 +61,6 @@
                 home: './pokemons',
                 pokemon: './pokemons',
                 pokemons: './pokemons',
-                'rotom-phone': './rotom-phone',
-                rotomphone: './rotom-phone',
-                rotom: './rotom-phone',
                 'police-operation': './police-operation',
                 policeoperation: './police-operation',
                 police: './police-operation',
@@ -78,7 +70,6 @@
                 ligapokemon: './liga-pokemon',
                 profissoes: './profissoes',
                 professions: './profissoes',
-                catch: './catch',
                 streamers: './streamers',
                 youtube: './youtube',
                 community: './youtube',
@@ -99,7 +90,7 @@
             };
             var hasAppParams = ['tab', 'types', 'topic', 'bossmode', 'boss', 'mode', 'quick'].some(function(key){ return params.has(key); }) || Boolean(window.location.hash);
             var quickPath = quickRouteMap[quick] || '';
-            var targetPath = routeMap[tab] || quickPath || (params.has('types') ? './tipos' : './pokemons');
+            var targetPath = routeMap[tab] || quickPath || (params.has('types') ? './pokemons' : './pokemons');
             params.delete('tab');
             params.delete('bossmode');
             params.delete('boss');

@@ -19,7 +19,7 @@ Visão resumida para orientar a exploração; confirme os nomes, o conteúdo atu
 
 ## Ferramentas e conteúdo
 
-Os painéis do shell cobrem consulta de tipos, fósseis, treinamento/boost, captura, bosses e recomendações, Pokédex, times e construção de times/caçadas, mapas, pesca, clãs, profissões, missões/operações policiais, Rotom Phone, fragmentação shiny, passe de batalha, streamers e conteúdo da comunidade. Várias rotas também têm páginas HTML próprias; confirme se a rota é um fragmento do shell ou uma página independente antes de editar.
+Os painéis do shell cobrem fósseis, treinamento/boost, bosses e recomendações, Pokédex, construção de times/caçadas, mapas usados em outras ferramentas, pesca, profissões, missões/operações policiais, fragmentação shiny, passe de batalha, streamers e conteúdo da comunidade. Várias rotas também têm páginas HTML próprias; confirme se a rota é um fragmento do shell ou uma página independente antes de editar.
 
 ## Dados e automações
 

@@ -285,10 +285,8 @@
       </div>
     </header>
     <nav class="tabs" role="tablist" aria-label="Seções principais">
-      <button id="tab-effectiveness" class="tab active" role="tab" aria-selected="true" aria-controls="content-effectiveness">Tipos</button>
       <button id="tab-fossils" class="tab" role="tab" aria-selected="false" aria-controls="content-fossils">Fósseis</button>
       <button id="tab-calculator" class="tab" role="tab" aria-selected="false" aria-controls="content-calculator">Calculadora de Treinamento</button>
-      <button id="tab-catch" class="tab" role="tab" aria-selected="false" aria-controls="content-catch">Calculadora de Captura</button>
       <button id="tab-bosses" class="tab" role="tab" aria-selected="false" aria-controls="content-bosses">Chefes</button>
       <button id="tab-streamers" class="tab" role="tab" aria-selected="false" aria-controls="content-streamers">Transmissões</button>
       <button id="tab-community" class="tab" role="tab" aria-selected="false" aria-controls="content-community">Vídeos</button>
@@ -393,18 +391,9 @@
               <span class="sidebar-group__chevron" aria-hidden="true"></span>
             </button>
             <div id="sidebar-group-quests" class="sidebar-submenu">
-              <button class="sidebar-sublink" type="button" data-nav-target="rotom-phone">
-                <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-phone"></use></svg>
-                <span>Rotom Phone</span>
-              </button>
               <button class="sidebar-sublink" type="button" data-nav-target="police-operation">
                 <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-badge"></use></svg>
                 <span>Police Operation</span>
-              </button>
-              <button class="sidebar-sublink" type="button" data-nav-target="police-expeditions">
-                <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-compass"></use></svg>
-                <span>Police Expedition</span>
-                <span class="sidebar-sublink__badge">New 🔥</span>
               </button>
               <button class="sidebar-sublink" type="button" data-nav-target="bosses" data-boss-mode="mainquest">
                 <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-scroll"></use></svg>
@@ -445,19 +434,10 @@
               <span class="sidebar-group__chevron" aria-hidden="true"></span>
             </button>
             <div id="sidebar-group-systems" class="sidebar-submenu">
-              <button class="sidebar-sublink" type="button" data-nav-target="catch">
-                <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-pokeball"></use></svg>
-                <span>Catch</span>
-                <span class="sidebar-sublink__badge">Popular 🔥</span>
-              </button>
               <button class="sidebar-sublink" type="button" data-nav-target="pokebolas">
                 <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-pokeball"></use></svg>
                 <span>Pokébolas</span>
                 <span class="sidebar-sublink__badge">New 🔥</span>
-              </button>
-              <button class="sidebar-sublink" type="button" data-nav-target="times">
-                <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-shield-team"></use></svg>
-                <span>Times</span>
               </button>
               <button class="sidebar-sublink" type="button" data-nav-target="team-builder">
                 <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-users"></use></svg>
@@ -522,10 +502,6 @@
               <span class="sidebar-group__chevron" aria-hidden="true"></span>
             </button>
             <div id="sidebar-group-utilities" class="sidebar-submenu">
-              <button class="sidebar-sublink" type="button" data-nav-target="effectiveness">
-                <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-types"></use></svg>
-                <span>Tipos</span>
-              </button>
               <button class="sidebar-sublink" type="button" data-nav-target="calculator">
                 <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-dumbbell"></use></svg>
                 <span>Treinamento</span>
@@ -539,19 +515,9 @@
                 <span>Pokémon</span>
                 <span class="sidebar-sublink__badge" aria-hidden="true">99%</span>
               </button>
-              <button class="sidebar-sublink" type="button" data-nav-target="mapa-interativo">
-                <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-map"></use></svg>
-                <span>Mapa Interativo</span>
-                <span class="sidebar-sublink__badge">Popular 🔥</span>
-              </button>
               <button class="sidebar-sublink" type="button" data-nav-target="passe-de-batalha">
                 <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-target"></use></svg>
                 <span>Passe de Batalha</span>
-                <span class="sidebar-sublink__badge">New 🔥</span>
-              </button>
-              <button class="sidebar-sublink" type="button" data-nav-target="cla">
-                <svg class="sidebar-sublink__icon" aria-hidden="true"><use href="#sidebar-icon-shield-team"></use></svg>
-                <span>Cl&atilde;s</span>
                 <span class="sidebar-sublink__badge">New 🔥</span>
               </button>
               <button class="sidebar-sublink" type="button" data-nav-target="shiny-fragmentation">
@@ -712,11 +678,9 @@
       </div>
     </div>
 
-    <div id="content-effectiveness" role="tabpanel" aria-labelledby="tab-effectiveness" hidden data-panel-fragment="effectiveness" data-panel-fragment-path="tipos/effectiveness" data-panel-fragment-styles="none">
-      <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
+    <div id="content-mapa-interativo" role="tabpanel" aria-label="Mapa Interativo" hidden data-panel-internal="true" data-panel-fragment="mapa-interativo" data-panel-fragment-path="mapa-interativo/mapa-interativo" data-panel-fragment-styles="none">
+      <div class="panel-fragment-loading" role="status">Carregando mapa...</div>
     </div>
-
-
 
     <div id="content-fossils" role="tabpanel" aria-labelledby="tab-fossils" hidden data-panel-fragment="fossils" data-panel-fragment-path="fossils/fossils" data-panel-fragment-styles="none">
       <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
@@ -750,23 +714,11 @@
       <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
     </div>
 
-    <div id="content-times" role="tabpanel" aria-label="Times" hidden data-panel-fragment="times" data-panel-fragment-path="times/times" data-panel-fragment-styles="enabled">
-      <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
-    </div>
-
     <div id="content-team-builder" role="tabpanel" aria-label="Team Builder" hidden data-panel-fragment="team-builder" data-panel-fragment-path="team-builder/team-builder" data-panel-fragment-styles="none">
       <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
     </div>
 
-    <div id="content-rotom-phone" role="tabpanel" aria-label="Rotom Phone" hidden data-panel-fragment="rotom-phone" data-panel-fragment-path="rotom-phone/rotom-phone">
-      <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
-    </div>
-
     <div id="content-police-operation" role="tabpanel" aria-label="Police Operation" hidden data-panel-fragment="police-operation" data-panel-fragment-path="police-operation/police-operation">
-      <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
-    </div>
-
-    <div id="content-faction-hunts" role="tabpanel" aria-label="Police Expedition" hidden data-panel-fragment="faction-hunts" data-panel-fragment-path="police-expeditions/faction-hunts">
       <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
     </div>
 
@@ -839,10 +791,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <div id="content-catch" role="tabpanel" aria-labelledby="tab-catch" hidden data-panel-fragment="catch" data-panel-fragment-path="catch/catch" data-panel-fragment-styles="none">
-      <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
     </div>
 
     <div id="content-pokebolas" role="tabpanel" aria-label="Pokébolas Elementais" hidden data-panel-fragment="pokebolas" data-panel-fragment-path="pokebolas/pokebolas">
@@ -954,14 +902,6 @@
     </div>
 
 
-    <div id="content-mapa-interativo" role="tabpanel" aria-label="Mapa Interativo" hidden data-panel-fragment="mapa-interativo" data-panel-fragment-path="mapa-interativo/mapa-interativo" data-panel-fragment-styles="none">
-      <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
-    </div>
-
-    <div id="content-cla" role="tabpanel" aria-label="Clãs" hidden data-panel-fragment="cla" data-panel-fragment-path="cla/cla">
-      <div class="panel-fragment-loading" role="status">Carregando conteudo...</div>
-    </div>
-
     <footer class="main-footer">
       <a
         class="footer-discord-link footer-discord-link-left"
@@ -975,7 +915,7 @@
       </a>
       <div class="footer-credits">
         Desenvolvido por Liniko<br>
-        Build v1297 - 2026
+        Build v1300 - 2026
       </div>
       <a
         class="footer-discord-link footer-discord-link-right"
@@ -992,11 +932,11 @@
     </div>
     <script src="js/utf8-guard.js?v=20260606a" defer></script>
     <script src="js/streamers.shared.js?v=20260707b" defer></script>
-    <script src="js/visits.shared.js?v=20261026-countapi-migration-v2" defer></script>
+    <script src="js/visits.shared.js?v=20261130-remove-pages-v1" defer></script>
     <script src="bosses/recommendation-catalog.js?v=20261118-pokemon-balance-update-v3" defer></script>
     <script src="js/recommendation-engine.js?v=20260826d" defer></script>
     <script src="js/striker-recommendation-engine.js?v=20260902a" defer></script>
     <script src="js/pokemon-search.js?v=20261020-pokemon-search-module-v1" defer></script>
-    <script src="script.js?v=20261120-team-builder-gothitelle-hunt-v1" defer></script>
+    <script src="script.js?v=20261130-remove-pages-keep-shared-map-v1" defer></script>
 </body>
 </html>

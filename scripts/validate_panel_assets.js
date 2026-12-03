@@ -21,6 +21,7 @@ for (const tag of panelTags) {
   const name = getAttribute(tag, 'data-panel-fragment');
   const fragmentPath = getAttribute(tag, 'data-panel-fragment-path');
   const usesStylesheet = getAttribute(tag, 'data-panel-fragment-styles') !== 'none';
+  const isInternalPanel = getAttribute(tag, 'data-panel-internal') === 'true';
 
   if (!name || seenFragments.has(name)) {
     errors.push(`Nome de painel vazio ou duplicado: "${name}".`);
@@ -38,7 +39,7 @@ for (const tag of panelTags) {
   const fragmentFile = path.join(root, `${fragmentPath}.html`);
   const stylesheetFile = path.join(root, `${fragmentPath}.css`);
 
-  if (!fs.existsSync(routeEntry)) {
+  if (!isInternalPanel && !fs.existsSync(routeEntry)) {
     errors.push(`A rota "${pageDirectory}" não tem index.html (${name}).`);
   }
   if (!fs.existsSync(fragmentFile)) {

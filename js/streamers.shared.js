@@ -29,6 +29,7 @@
         { name: 'darkfen_'},
         { name: 'xdaren_' },
         { name: 'alasta_sz'},
+        { name: 'putissimopvp'},
     ];
 
     function normalizeStreamerChannelName(name){

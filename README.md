@@ -3,7 +3,6 @@
 Aplicacao estatica para consultar efetividade de tipos Pokemon e utilitarios do servidor, como:
 
 - calculadora de treinamento
-- calculadora de catch
 - combinacoes de fosseis
 - recomendacoes para Bosses
 - painel de streamers
@@ -36,7 +35,7 @@ Depois acesse `http://127.0.0.1:8001`.
 ## Convencoes de organizacao
 
 - Pastas de paginas publicas tambem definem URLs; mantenha seus nomes e caminhos estaveis ou crie redirecionamentos antes de mover uma rota.
-- Mantenha os arquivos especificos de cada pagina juntos na pasta da rota canonica: `index.html` preserva a URL publica, enquanto o conteudo parcial do painel e seu CSS usam o nome do modulo (por exemplo, `tipos/effectiveness.html` para `/tipos`).
+- Mantenha os arquivos especificos de cada pagina juntos na pasta da rota canonica: `index.html` preserva a URL publica, enquanto o conteudo parcial do painel e seu CSS usam o nome do modulo (por exemplo, `passe-de-batalha/passe-de-batalha.html` para `/passe-de-batalha`).
 - O shell declara `data-panel-fragment-path` em `app.html` e carrega os parciais sob demanda; quando o nome do painel diferir da rota, esse atributo aponta explicitamente para a pasta da pagina. Nao renomeie pastas publicas sem preservar os deep links e aliases existentes.
 - Recursos compartilhados permanecem em `js/`, `styles.css` e `wiki-theme.css`; controladores globais nao devem ser duplicados dentro das pastas de rota.
 - `script.js` ainda concentra logica legada; extraia novas funcionalidades em modulos de dominio pequenos, sem dividir o arquivo por tamanho apenas.

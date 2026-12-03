@@ -186,7 +186,7 @@ const appMainContent = document.querySelector('.app-main');
 if(contentInteractiveMap && appMainContent && contentInteractiveMap.parentElement !== appMainContent){
     appMainContent.appendChild(contentInteractiveMap);
 }
-const mainPanels = [contentHome, contentEffect, contentFossils, contentManiacs, contentHelds, contentBattlePass, contentBossesInfo, contentCalc, contentBoost, contentPokemons, contentClans, contentTimes, contentTeamBuilder, contentRotomPhone, contentInteractiveMap, contentPoliceOperation, contentFactionHunts, contentSlowpokeWell, contentLigaPokemon, contentHeldFusion, contentShinyFragmentation, contentProfessions, contentCatch, contentPokebolas, contentPescaria, contentTrainerPlus, contentSpeedsters, contentStreamers, contentCommunity];
+const mainPanels = [contentHome, contentEffect, contentFossils, contentManiacs, contentHelds, contentBattlePass, contentBossesInfo, contentCalc, contentBoost, contentPokemons, contentTeamBuilder, contentInteractiveMap, contentPoliceOperation, contentSlowpokeWell, contentLigaPokemon, contentHeldFusion, contentShinyFragmentation, contentProfessions, contentPokebolas, contentPescaria, contentTrainerPlus, contentSpeedsters, contentStreamers, contentCommunity];
 const mobileNavToggle = document.getElementById('mobile-nav-toggle');
 const appSidebar = document.getElementById('app-sidebar');
 const appShellBackdrop = document.getElementById('app-shell-backdrop');
@@ -349,12 +349,11 @@ const INTERACTIVE_MAP_STYLESHEET_SRC = 'mapa-interativo/mapa-interativo.css?v=20
 const EFFECTIVENESS_HELPER_SCRIPT_SRC = 'js/main.js?v=20260802a';
 const PANEL_FRAGMENT_VERSION = '20261020-page-folders-v1';
 const PANEL_FRAGMENT_VERSIONS = Object.freeze({
-    catch: '20261116-capture-tier-broke-v2',
     bosses: '20261021-bosses-panel-v1',
     pokemons: '20261016-pokemon-singular-labels-v1',
     'shiny-fragmentation': '20261118-shiny-fragmentation-tier-candy-v1',
-    times: '20261105-times-team-builder-load-v1',
-    'liga-pokemon': '20261028-liga-required-pokemon-v2',
+    'liga-pokemon': '20261130-remove-rotom-phone-v1',
+    'mapa-interativo': '20261130-shared-map-panel-v1',
     'passe-de-batalha': '20261105-battle-pass-empty-state-section-v6',
     'team-builder': '20261111-team-builder-universal-filters-v2',
     pokebolas: '20261031-pokebolas-kurt-map-v1',
@@ -412,8 +411,6 @@ window.openInteractiveMapPokemonRespawns = openInteractiveMapPokemonRespawns;
 
 const APP_ROUTE_ALIASES = {
     home: { path: '/pokemons', tab: 'pokemons' },
-    effectiveness: { path: '/tipos', tab: 'effectiveness' },
-    tipos: { path: '/tipos', tab: 'effectiveness' },
     comandos: { path: '/comandos', tab: 'effectiveness', quickAction: 'commands' },
     commands: { path: '/comandos', tab: 'effectiveness', quickAction: 'commands' },
     pokebolas: { path: '/pokebolas', tab: 'pokebolas' },
@@ -421,8 +418,6 @@ const APP_ROUTE_ALIASES = {
     'elemental-balls': { path: '/pokebolas', tab: 'pokebolas' },
     'trainer-plus': { path: '/trainer-plus', tab: 'trainer-plus' },
     trainerplus: { path: '/trainer-plus', tab: 'trainer-plus' },
-    mapas: { path: '/mapa-interativo', tab: 'mapa-interativo' },
-    respawns: { path: '/mapa-interativo', tab: 'mapa-interativo' },
     'mapa-completo': { path: '/mapa-completo', tab: 'effectiveness', quickAction: 'full-map' },
     'full-map': { path: '/mapa-completo', tab: 'effectiveness', quickAction: 'full-map' },
     pescaria: { path: '/pescaria', tab: 'pescaria' },
@@ -443,22 +438,11 @@ const APP_ROUTE_ALIASES = {
     'calculadora-boost': { path: '/boost', tab: 'boost' },
     pokemon: { path: '/pokemons', tab: 'pokemons' },
     pokemons: { path: '/pokemons', tab: 'pokemons' },
-    cla: { path: '/cla', tab: 'cla' },
-    clans: { path: '/cla', tab: 'cla' },
-    times: { path: '/times', tab: 'times' },
     'team-builder': { path: '/team-builder', tab: 'team-builder' },
     teambuilder: { path: '/team-builder', tab: 'team-builder' },
-    'rotom-phone': { path: '/rotom-phone', tab: 'rotom-phone' },
-    rotomphone: { path: '/rotom-phone', tab: 'rotom-phone' },
-    rotom: { path: '/rotom-phone', tab: 'rotom-phone' },
-    'mapa-interativo': { path: '/mapa-interativo', tab: 'mapa-interativo' },
-    mapainterativo: { path: '/mapa-interativo', tab: 'mapa-interativo' },
     'police-operation': { path: '/police-operation', tab: 'police-operation' },
     policeoperation: { path: '/police-operation', tab: 'police-operation' },
     police: { path: '/police-operation', tab: 'police-operation' },
-    'police-expeditions': { path: '/police-expeditions', tab: 'police-expeditions' },
-    'faction-hunts': { path: '/police-expeditions', tab: 'police-expeditions' },
-    factionhunts: { path: '/police-expeditions', tab: 'police-expeditions' },
     'slowpoke-well': { path: '/slowpoke-well', tab: 'slowpoke-well' },
     slowpokewell: { path: '/slowpoke-well', tab: 'slowpoke-well' },
     'liga-pokemon': { path: '/liga-pokemon', tab: 'liga-pokemon' },
@@ -471,7 +455,6 @@ const APP_ROUTE_ALIASES = {
     'fragmentacao-de-shiny': { path: '/shiny-fragmentation', tab: 'shiny-fragmentation' },
     profissoes: { path: '/profissoes', tab: 'profissoes' },
     professions: { path: '/profissoes', tab: 'profissoes' },
-    catch: { path: '/catch', tab: 'catch' },
     streamers: { path: '/streamers', tab: 'streamers' },
     youtube: { path: '/youtube', tab: 'youtube' },
     community: { path: '/youtube', tab: 'youtube' },
@@ -3482,13 +3465,8 @@ function getActiveSiteTarget(){
     if(document.body.classList.contains('home-view')) return 'home';
     if(contentBoost && !contentBoost.hidden) return 'boost';
     if(contentPokemons && !contentPokemons.hidden) return 'pokemons';
-    if(contentClans && !contentClans.hidden) return 'cla';
-    if(contentTimes && !contentTimes.hidden) return 'times';
     if(contentTeamBuilder && !contentTeamBuilder.hidden) return 'team-builder';
-    if(contentRotomPhone && !contentRotomPhone.hidden) return 'rotom-phone';
-    if(contentInteractiveMap && !contentInteractiveMap.hidden) return 'mapa-interativo';
     if(contentPoliceOperation && !contentPoliceOperation.hidden) return 'police-operation';
-    if(contentFactionHunts && !contentFactionHunts.hidden) return 'police-expeditions';
     if(contentSlowpokeWell && !contentSlowpokeWell.hidden) return 'slowpoke-well';
     if(contentLigaPokemon && !contentLigaPokemon.hidden) return 'liga-pokemon';
     if(contentHeldFusion && !contentHeldFusion.hidden) return 'fusao-de-held';
@@ -3504,7 +3482,6 @@ function getActiveSiteTarget(){
     if(tabEffectBtn?.classList.contains('active')) return 'effectiveness';
     if(tabFossilsBtn?.classList.contains('active')) return 'fossils';
     if(tabCalcBtn?.classList.contains('active')) return 'calculator';
-    if(tabCatchBtn?.classList.contains('active')) return 'catch';
     if(tabSpeedstersBtn?.classList.contains('active')) return 'bosses';
     if(tabStreamersBtn?.classList.contains('active')) return 'streamers';
     if(tabCommunityBtn?.classList.contains('active')) return 'youtube';
@@ -3645,27 +3622,20 @@ function activateSidebarTarget(button){
         maniacs: showManiacs,
         helds: showHelds,
         'passe-de-batalha': showBattlePass,
-        times: showTimes,
         'bosses-info': showBossesInfo,
         calculator: showCalculator,
         boost: showBoostCalculator,
         pokemons: showPokemons,
-        cla: () => showClans({ resetToSelector: true }),
         'team-builder': showTeamBuilder,
-        'rotom-phone': showRotomPhone,
         'police-operation': showPoliceOperation,
-        'police-expeditions': showFactionHunts,
-        'faction-hunts': showFactionHunts,
         'slowpoke-well': showSlowpokeWell,
         'liga-pokemon': showLigaPokemon,
         'fusao-de-held': showHeldFusion,
         'shiny-fragmentation': showShinyFragmentation,
         profissoes: () => showProfessions({ resetToSelector: true }),
-        catch: showCatch,
         pokebolas: showPokebolas,
         pescaria: showPescaria,
         'trainer-plus': showTrainerPlus,
-        'mapa-interativo': showInteractiveMap,
         bosses: () => showSpeedsters(requestedBossMode || 'hoopa'),
         streamers: showStreamers,
         youtube: showCommunity
@@ -3857,7 +3827,6 @@ function createGlobalSearchEntry(entry){
 
 function getGlobalSearchStaticEntries(){
     const entries = [
-        { id: 'route:effectiveness', kind: 'route', target: 'effectiveness', title: 'Tipos', category: 'Ferramenta', description: 'Efetividade, fraquezas e resistencias', icon: 'TY', tags: ['type', 'elemento', 'fraqueza'] },
         { id: 'route:fossils', kind: 'route', target: 'fossils', title: 'Fosseis', category: 'Sistema', description: 'Combinacoes e revivals de fosseis', icon: 'FO', tags: ['fossil', 'dna'] },
         { id: 'route:maniacs', kind: 'route', target: 'maniacs', title: 'Maniacs', category: 'Sistema', description: 'Trocas com Maniacs por stones ou Ace Essence', icon: 'MN', tags: ['maniac', 'stone', 'ace essence', 'troca'] },
         { id: 'route:helds', kind: 'route', target: 'helds', title: 'Helds', category: 'Sistema', description: 'Helds primarios e secundarios, Gems, Rainbow Pokeblock e Rations', icon: 'HD', tags: ['held', 'gem', 'ration', 'rainbow pokeblock', 'amulet coin', 'choice band'] },
@@ -3865,16 +3834,12 @@ function getGlobalSearchStaticEntries(){
         { id: 'route:calculator', kind: 'route', target: 'calculator', title: 'Treinamento', category: 'Calculadora', description: 'Plates, custos e treino', icon: 'TR', tags: ['calculadora', 'plate'] },
         { id: 'route:boost', kind: 'route', target: 'boost', title: 'Calculadora de Boost', category: 'Calculadora', description: 'Materiais de boost por Pokemon', icon: 'B+', tags: ['stone', 'bronze', 'silver', 'star'] },
         { id: 'route:pokemon', kind: 'route', target: 'pokemons', title: 'Pokémon', category: 'Catalogo', description: 'Catalogo de Pokemon e Megas', icon: 'PK', tags: ['catalogo', 'mega'] },
-        { id: 'route:cla', kind: 'route', target: 'cla', title: 'Clas', category: 'Utilidade', description: 'Pokémon, tipagens e prioridades por cla', icon: 'CL', tags: ['cla', 'instinct', 'mystic', 'valor', 'tipagem', 'pokemon'] },
-        { id: 'route:rotom-phone', kind: 'route', target: 'rotom-phone', title: 'Rotom Phone', category: 'Quest', description: 'Tasks de Kanto por cidade para progresso e Liga Pokemon', icon: 'RP', tags: ['rotom', 'phone', 'kanto', 'tasks', 'liga', 'quest'] },
         { id: 'route:police-operation', kind: 'route', target: 'police-operation', title: 'Police Operation', category: 'Quest', description: 'Investigacoes semanais da Officer Jenny contra a Equipe Rocket', icon: 'PO', tags: ['police', 'operation', 'jenny', 'rocket', 'tokens', 'held ticket', 'quest'] },
-        { id: 'route:police-expeditions', kind: 'route', target: 'police-expeditions', title: 'Police Expedition', category: 'Quest', description: 'Aces, cards da NPC Jenny e times de Grunt por faccao', icon: 'FH', tags: ['faction', 'hunt', 'ace', 'jenny', 'grunt', 'quest'] },
         { id: 'route:slowpoke-well', kind: 'route', target: 'slowpoke-well', title: 'Slowpoke Well', category: 'Quest', description: 'Quest semanal, requisitos, caminho e recompensas', icon: 'SW', tags: ['slowpoke', 'well', 'quest', 'expedicoes', 'timer ball', 'kurt'] },
-        { id: 'route:liga-pokemon', kind: 'route', target: 'liga-pokemon', title: 'Liga Pokemon', category: 'Quest', description: 'Rotom Phone, ginasios, Kanto, Victory Road, Elite 4 e Red', icon: 'LP', tags: ['liga', 'pokemon', 'kanto', 'ginasio', 'victory road', 'elite 4', 'red'] },
+        { id: 'route:liga-pokemon', kind: 'route', target: 'liga-pokemon', title: 'Liga Pokemon', category: 'Quest', description: 'Ginasios, Kanto, Victory Road, Elite 4 e Red', icon: 'LP', tags: ['liga', 'pokemon', 'kanto', 'ginasio', 'victory road', 'elite 4', 'red'] },
         { id: 'route:passe-de-batalha', kind: 'route', target: 'passe-de-batalha', title: 'Passe de Batalha', category: 'Utilidade', description: 'Recompensas e progresso do passe de batalha', icon: 'PB', tags: ['passe', 'batalha', 'recompensas'] },
         { id: 'route:fusao-de-held', kind: 'route', target: 'fusao-de-held', title: 'Fusao de Held', category: 'Sistema', description: 'Upgrade de Helds Primarios com materiais de fusao, moedas especiais, custos e chances', icon: 'HF', tags: ['held', 'fusion', 'fusao', 'upgrade', 'amulet coin', 'choice band', 'assault vest', 'life orb', 'moeda especial'] },
         { id: 'route:profissoes', kind: 'route', target: 'profissoes', title: 'Profissoes', category: 'Sistema', description: 'Guias de profissoes como Designer, Breeder, Photographer, Researcher, crafts e ranks', icon: 'PR', tags: ['designer', 'breeder', 'photographer', 'researcher', 'craft', 'pokeblock', 'ration', 'pokepedia', 'berry', 'battle item', 'camera upgrade', 'vitamin', 'pokeball', 'machine', 'outfit', 'addon'] },
-        { id: 'route:catch', kind: 'route', target: 'catch', title: 'Catch', category: 'Calculadora', description: 'Estimativa de captura por Pokebola', icon: 'CT', tags: ['captura', 'pokebola'] },
         { id: 'route:pescaria', kind: 'route', target: 'pescaria', title: 'Pescaria', category: 'Sistemas', description: 'Iscas, níveis de pesca e Pokémon encontrados', icon: 'PS', tags: ['fishing', 'fish', 'isca', 'pesca', 'pokemon'] },
         { id: 'route:trainer-plus', kind: 'route', target: 'trainer-plus', title: 'Trainer Plus', category: 'Sistemas', description: 'Níveis do PokePlus e bônus de experiência, loot e Shiny Charm', icon: '🔥', tags: ['pokeplus', 'poke plus', 'trainer plus', 'new'] },
         { id: 'route:hoopa', kind: 'route', target: 'bosses', bossMode: 'hoopa', title: 'Hoopa Portais', category: 'Bosses', description: 'Bosses dos portais Hoopa', icon: 'HP', tags: ['chefes', 'portal'] },
@@ -5073,7 +5038,7 @@ const strings = {
         homeTitleBefore: 'Pstory Utilities',
         homeTitleAccent: 'para PStory',
         homeLead: 'Guias, quests e ferramentas em uma entrada direta para jogar sem ficar pulando entre abas soltas.',
-        homeSupporting: 'Entre por Bosses, Quests, Sistemas, Utilidades e Comunidade para acessar Rotom Phone, Police Operation, Slowpoke Well, hunts, Team Builder, captura, streamers e vídeos.',
+        homeSupporting: 'Entre por Bosses, Quests, Sistemas, Utilidades e Comunidade para acessar Police Operation, Slowpoke Well, hunts, Team Builder, captura, streamers e vídeos.',
         homeDisclaimer: 'Projeto da comunidade, sem vínculo oficial com a staff do jogo.',
         homeExplore: 'Explorar',
         remainingMsg: 'Faltam',
@@ -19658,18 +19623,13 @@ function initTabFromUrl(){
     });
     if(resolvedTab==='helds') return showHelds();
     if(resolvedTab==='bosses-info') return showBossesInfo();
-    if(resolvedTab==='times') return showTimes();
     if(resolvedTab==='team-builder') return showTeamBuilder();
-    if(resolvedTab==='rotom-phone') return showRotomPhone();
-    if(resolvedTab==='mapa-interativo') return showInteractiveMap();
     if(resolvedTab==='police-operation') return showPoliceOperation();
-    if(resolvedTab==='police-expeditions' || resolvedTab==='faction-hunts') return showFactionHunts();
     if(resolvedTab==='slowpoke-well') return showSlowpokeWell();
     if(resolvedTab==='liga-pokemon') return showLigaPokemon();
     if(resolvedTab==='fusao-de-held') return showHeldFusion();
     if(resolvedTab==='shiny-fragmentation') return showShinyFragmentation();
     if(resolvedTab==='profissoes') return showProfessions();
-    if(resolvedTab==='cla') return showClans();
     // Se a URL apontou para uma rota especifica de Pokemon, abrir a aba pokemons e
     // abrir o modal pedido quando o catalogo carregar.
     if(initialDeepLinkedPokemonRouteToken !== null){
@@ -19703,7 +19663,6 @@ function initTabFromUrl(){
     }
 
     if(resolvedTab==='pokemons') return showPokemons(getPokemonCatalogVariantFromUrl(), { requestedFilters: requestedPokemonFilters });
-    if(resolvedTab==='catch') return showCatch();
     if(resolvedTab==='pokebolas') return showPokebolas();
     if(resolvedTab==='pescaria') return showPescaria();
     if(resolvedTab==='trainer-plus') return showTrainerPlus();
@@ -19711,9 +19670,7 @@ function initTabFromUrl(){
     if(resolvedTab==='bosses' || resolvedTab==='speedsters') return showSpeedsters(requestedBossMode);
     if(resolvedTab==='streamers') return showStreamers();
     if(resolvedTab==='youtube' || resolvedTab==='community' || resolvedTab==='feed') return showCommunity();
-    if(resolvedTab==='effectiveness') return showEffectiveness();
     if(requestedBossMode) return showSpeedsters(requestedBossMode);
-    if(params.get('types')) return showEffectiveness();
     const saved = localStorage.getItem('selectedTab');
     if(saved==='calculator') return showCalculator();
     if(saved==='boost') return showBoostCalculator();
@@ -19721,23 +19678,19 @@ function initTabFromUrl(){
     if(saved==='maniacs') return showManiacs();
     if(saved==='helds') return showHelds();
     if(saved==='bosses-info') return showBossesInfo();
-    if(saved==='cla') return showClans();
     if(saved==='team-builder') return showTeamBuilder();
-    if(saved==='rotom-phone') return showRotomPhone();
     if(saved==='police-operation') return showPoliceOperation();
     if(saved==='slowpoke-well') return showSlowpokeWell();
     if(saved==='liga-pokemon') return showLigaPokemon();
     if(saved==='fusao-de-held') return showHeldFusion();
     if(saved==='profissoes') return showProfessions();
     if(saved==='pokemons') return showPokemons();
-    if(saved==='catch') return showCatch();
     if(saved==='pokebolas') return showPokebolas();
     if(saved==='pescaria') return showPescaria();
     if(saved==='trainer-plus') return showTrainerPlus();
     if(saved==='bosses' || saved==='speedsters') return showSpeedsters();
     if(saved==='streamers') return showStreamers();
     if(saved==='youtube' || saved==='community' || saved==='feed') return showCommunity();
-    if(saved==='effectiveness') return showEffectiveness();
     return showPokemons();
 }
 
@@ -23189,11 +23142,7 @@ function updateUrl(options = {}){
     const activeTab = isHomeView ? '' :
                       (contentBoost && !contentBoost.hidden) ? 'boost' :
                       (contentPokemons && !contentPokemons.hidden) ? 'pokemons' :
-                      (contentClans && !contentClans.hidden) ? 'cla' :
-                      (contentTimes && !contentTimes.hidden) ? 'times' :
                       (contentTeamBuilder && !contentTeamBuilder.hidden) ? 'team-builder' :
-                      (contentRotomPhone && !contentRotomPhone.hidden) ? 'rotom-phone' :
-                      (contentInteractiveMap && !contentInteractiveMap.hidden) ? 'mapa-interativo' :
                       (contentPoliceOperation && !contentPoliceOperation.hidden) ? 'police-operation' :
                       (contentSlowpokeWell && !contentSlowpokeWell.hidden) ? 'slowpoke-well' :
                       (contentLigaPokemon && !contentLigaPokemon.hidden) ? 'liga-pokemon' :
@@ -23207,13 +23156,12 @@ function updateUrl(options = {}){
                       (contentBattlePass && !contentBattlePass.hidden) ? 'passe-de-batalha' :
                       (contentManiacs && !contentManiacs.hidden) ? 'maniacs' :
                       (contentBossesInfo && !contentBossesInfo.hidden) ? 'bosses-info' :
-                      tabEffectBtn.classList.contains('active') ? 'effectiveness' :
+                      (tabEffectBtn && tabEffectBtn.classList.contains('active')) ? 'effectiveness' :
                       tabFossilsBtn.classList.contains('active') ? 'fossils' :
                       tabCalcBtn.classList.contains('active') ? 'calculator' :
                       tabSpeedstersBtn.classList.contains('active') ? 'bosses' :
                       (tabCommunityBtn && tabCommunityBtn.classList.contains('active')) ? 'youtube' :
-                      (tabStreamersBtn && tabStreamersBtn.classList.contains('active')) ? 'streamers' :
-                      (tabCatchBtn && tabCatchBtn.classList.contains('active')) ? 'catch' : '';
+                      (tabStreamersBtn && tabStreamersBtn.classList.contains('active')) ? 'streamers' : '';
     if(isHomeView){
         params.delete('types');
         params.delete('tab');
@@ -23309,16 +23257,6 @@ function updateUrl(options = {}){
             routePath = getHeldFusionSelectedMode() === 'secondary'
                 ? '/fusao-de-held/secundario'
                 : getRoutePathForTab(activeTab);
-        } else if(!isHomeView && activeTab === 'mapa-interativo'){
-            const activeMapRoute = String(location.pathname || '').match(/\/mapa-interativo\/(?:[a-z0-9][a-z0-9-]*|[\d.]+-[\d.]+-\d+)\/?$/i);
-            routePath = activeMapRoute ? activeMapRoute[0].replace(/\/+$/, '') : getRoutePathForTab(activeTab);
-        } else if(!isHomeView && activeTab === 'catch'){
-            const activeCatchMatch = getCatchRouteMatch();
-            routePath = catchSelectedPokemonEntry
-                ? getCatchRoutePath(catchSelectedPokemonEntry)
-                : (activeCatchMatch?.routeToken && !catchPokemonEntries.length
-                    ? `/catch/${encodeURIComponent(activeCatchMatch.routeToken)}`
-                    : getRoutePathForTab(activeTab));
         } else if(!isHomeView && activeTab === 'maniacs'){
             routePath = getRoutePathForTab(activeTab);
         } else if(!isHomeView && activeTab === 'bosses'){
@@ -23339,9 +23277,7 @@ function updateUrl(options = {}){
     }catch(e){}
     const routeHash = activeTab === 'profissoes' && activeProfessionKey
         ? `#${encodeURIComponent(activeProfessionKey)}`
-        : activeTab === 'cla' && activeClanKey
-            ? `#${encodeURIComponent(activeClanKey)}`
-            : '';
+        : '';
     const newUrl = routePath + (query ? `?${query}` : '') + routeHash;
     if(historyMode === 'push'){
         history.pushState(null, '', newUrl);
@@ -28685,7 +28621,6 @@ window.addEventListener('popstate', () => {
     const requestedManiacsMapRoute = getManiacsMapRouteMatch(pathname);
     const isManiacsRoute = /\/maniacs(?:\/|$)/i.test(pathname);
     const requestedBossRoute = getBossRouteMatch(pathname);
-    const isCatchRoute = /\/catch(?:\/|$)/i.test(pathname);
     if(detailMatch){
         const requestedVariant = getPokemonCatalogVariantFromUrl();
         if(!pokemonCatalogLoaded){
@@ -28725,18 +28660,6 @@ window.addEventListener('popstate', () => {
                     requestedFilters: requestedPokemonFilters
                 });
             }
-        }
-    }
-
-    if(isCatchRoute){
-        const applyCatchRoute = () => {
-            applyCatchUrlState({ updateHistory: false });
-        };
-        if(contentCatch && !contentCatch.hidden){
-            ensurePokemonCatalogLoaded().then(applyCatchRoute).catch(console.error);
-        } else {
-            showCatch();
-            ensurePokemonCatalogLoaded().then(applyCatchRoute).catch(console.error);
         }
     }
 

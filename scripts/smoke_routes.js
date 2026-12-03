@@ -23,14 +23,6 @@ const routes = [
     ]
   },
   {
-    path: '/tipos',
-    label: 'tipos',
-    checks: [
-      { pattern: /data-active-tab="effectiveness"/i, description: 'tipos active tab' },
-      { pattern: /id="content-effectiveness"/i, description: 'tipos panel' }
-    ]
-  },
-  {
     path: '/fossils',
     label: 'fossils',
     checks: [
@@ -69,15 +61,6 @@ const routes = [
     ]
   },
   {
-    path: '/times',
-    label: 'times',
-    checks: [
-      { pattern: /data-active-tab="times"/i, description: 'times active tab' },
-      { pattern: /class="sidebar-sublink is-active"[^>]*data-nav-target="times"/i, description: 'times selected sidebar entry' },
-      { pattern: /id="content-times"/i, description: 'times panel' }
-    ]
-  },
-  {
     path: '/team-builder',
     label: 'team-builder',
     checks: [
@@ -91,23 +74,6 @@ const routes = [
     checks: [
       { pattern: /data-active-tab="pokemons"/i, description: 'redirect to pokemon catalog' },
       { pattern: /aria-label="Lista de Pokémon"/i, description: 'pokemon catalog loaded' }
-    ]
-  },
-  {
-    path: '/rotom-phone',
-    label: 'rotom-phone',
-    checks: [
-      { pattern: /data-active-tab="rotom-phone"/i, description: 'rotom phone active tab' },
-      { pattern: /id="content-rotom-phone"/i, description: 'rotom phone panel' },
-      { pattern: /id="rotom-phone-kanto-title"/i, description: 'rotom kanto section' }
-    ]
-  },
-  {
-    path: '/mapa-interativo',
-    label: 'mapa-interativo',
-    checks: [
-      { pattern: /id="content-mapa-interativo"/i, description: 'interactive map panel' },
-      { pattern: /id="interactive-map-viewport"/i, description: 'interactive map viewport' }
     ]
   },
   {
@@ -224,14 +190,6 @@ const routes = [
       { pattern: /class="trainer-plus-progress__intro"/i, description: 'progress section introduction' },
       { pattern: /data-level="8"/i, description: 'level 8 bonus tooltip' },
       { pattern: /id="trainer-plus-charm-bonus"[^>]*>\+2%/i, description: 'level 6 Shiny Charm bonus' }
-    ]
-  },
-  {
-    path: '/catch',
-    label: 'catch',
-    checks: [
-      { pattern: /data-active-tab="catch"/i, description: 'catch active tab' },
-      { pattern: /id="catch-description"/i, description: 'catch description' }
     ]
   },
   {
@@ -412,6 +370,70 @@ async function assertPanelAssets() {
   console.log(`OK assets dos painéis -> ${panelTags.length} HTML, ${stylesheetsChecked} CSS`);
 }
 
+async function assertRemovedPagesAndSharedMap() {
+  const appHtml = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+  const removedPanelIds = [
+    'content-effectiveness',
+    'content-catch',
+    'content-cla',
+    'content-times',
+    'content-rotom-phone',
+    'content-faction-hunts'
+  ];
+  const removedNavTargets = [
+    'effectiveness',
+    'catch',
+    'cla',
+    'times',
+    'rotom-phone',
+    'police-expeditions',
+    'mapa-interativo'
+  ];
+
+  removedPanelIds.forEach((id) => {
+    if (new RegExp(`\\bid="${id}"`, 'i').test(appHtml)) {
+      throw new Error(`Painel removido ainda declarado em app.html: ${id}`);
+    }
+  });
+  removedNavTargets.forEach((target) => {
+    if (new RegExp(`\\bdata-nav-target="${target}"`, 'i').test(appHtml)) {
+      throw new Error(`Navegação removida ainda declarada em app.html: ${target}`);
+    }
+  });
+
+  const sharedMapPanel = appHtml.match(/<div\b[^>]*\bid="content-mapa-interativo"[^>]*>/i)?.[0] || '';
+  if (!sharedMapPanel
+    || !/\bhidden\b/i.test(sharedMapPanel)
+    || !/\bdata-panel-internal="true"/i.test(sharedMapPanel)
+    || /\bdata-nav-target=/i.test(sharedMapPanel)) {
+    throw new Error('Painel interno do mapa compartilhado ausente ou exposto como navegação.');
+  }
+
+  const removedPageFiles = [
+    'tipos/index.html', 'tipos/effectiveness.html',
+    'catch/index.html', 'catch/catch.html',
+    'cla/index.html', 'cla/cla.html',
+    'mapa-interativo/index.html',
+    'times/index.html', 'times/times.html',
+    'rotom-phone/index.html', 'rotom-phone/rotom-phone.html',
+    'police-expeditions/index.html', 'police-expeditions/faction-hunts.html'
+  ];
+  removedPageFiles.forEach((file) => {
+    if (fs.existsSync(path.join(__dirname, '..', file))) {
+      throw new Error(`Arquivo de página removida ainda existe: ${file}`);
+    }
+  });
+
+  for (const asset of [
+    'mapa-interativo/mapa-interativo.css?v=20261105-map-reduced-motion-v1',
+    'mapa-interativo/mapa-interativo.js?v=20261116-capture-tier-broke-v1'
+  ]) {
+    await assertHttpOk(new URL(asset, `${baseUrl}/`).toString());
+  }
+
+  console.log('OK páginas removidas e recursos compartilhados do mapa');
+}
+
 async function main() {
   const browserPath = findBrowserBinary();
   if (!browserPath) {
@@ -420,6 +442,7 @@ async function main() {
 
   console.log(`Usando navegador: ${browserPath}`);
   await assertPanelAssets();
+  await assertRemovedPagesAndSharedMap();
 
   for (const route of routes) {
     const url = new URL(`${baseUrl}${route.path}`);
