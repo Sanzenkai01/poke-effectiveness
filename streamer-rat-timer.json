@@ -1,22 +1,21 @@
 {
-  "updatedAt": "2026-12-04T22:19:55.359Z",
+  "updatedAt": "2026-12-04T22:32:34.294Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-04T21:55:55.073Z",
-    "endedAt": "2026-12-04T22:19:55.359Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-04T22:20:24.232Z",
+    "endedAt": "2026-12-04T22:32:34.294Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "callmevitao_",
-      "gordallink",
       "nazgulplayer",
       "sinxzyn",
       "zsales33",
+      "ailimm",
       "dragonslayerpiva",
       "nandoxd1996",
       "adivorcio",
-      "ailimm",
       "alasta_sz",
       "cafeina54",
       "darkfen_",
@@ -25,6 +24,7 @@
       "eusou_o_d",
       "fernandoalcatraz",
       "galego_rj",
+      "gordallink",
       "indypereira",
       "jackpist0la",
       "karlin_nara",
@@ -39,20 +39,35 @@
     ],
     "pstoryDropChannels": [
       "callmevitao_",
-      "gordallink",
       "nazgulplayer",
       "sinxzyn",
       "zsales33"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedChannels": [
+      "sinxzyn"
+    ],
+    "observedSpawnChannels": [
+      "sinxzyn"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "sinxzyn",
+        "messageAt": 1796423554206,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "nazgulplayer",
+        "channel": "sinxzyn",
         "kind": "rattata-message",
-        "messageAt": 1796421428331,
-        "messageText": "A batalha contra o Rattata acabou! Valeu pela participação!"
+        "messageAt": 1796423554206,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "sinxzyn",
+        "kind": "spawn",
+        "messageAt": 1796423554206,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
       }
     ],
     "monitorMs": 1440000,
@@ -103,16 +118,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "nazgulplayer",
-    "lastMessageAt": 1796421325625,
-    "expectedNextAt": 1796422585625,
+    "channel": "sinxzyn",
+    "lastMessageAt": 1796423554206,
+    "expectedNextAt": 1796424814206,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-04T20:25:17Z",
+    "streamStartedAt": "2026-12-04T19:32:07Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1796421325738,
-    "persistedAt": 1796421355072
+    "updatedAt": 1796423554294,
+    "persistedAt": 1796423554294
   },
   "timers": {
+    "sinxzyn": {
+      "channel": "sinxzyn",
+      "lastMessageAt": 1796423554206,
+      "expectedNextAt": 1796424814206,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-04T19:32:07Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1796423554294,
+      "persistedAt": 1796423554294
+    },
     "nazgulplayer": {
       "channel": "nazgulplayer",
       "lastMessageAt": 1796421325625,
@@ -121,7 +146,7 @@
       "streamStartedAt": "2026-12-04T20:25:17Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1796421325738,
-      "persistedAt": 1796421355072
+      "persistedAt": 1796422824231
     }
   }
 }
