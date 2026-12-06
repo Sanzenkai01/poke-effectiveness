@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-06T01:06:38.942Z",
+  "updatedAt": "2026-12-06T01:20:15.354Z",
   "refreshMs": 2400000,
   "intervalMs": 1200000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-06T00:42:38.538Z",
-    "endedAt": "2026-12-06T01:06:38.941Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-06T01:07:07.191Z",
+    "endedAt": "2026-12-06T01:20:15.354Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "indypereira",
       "sinxzyn",
@@ -42,10 +42,33 @@
       "indypereira",
       "sinxzyn"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
-    "observedRatMessages": [],
+    "observedChannels": [
+      "sinxzyn"
+    ],
+    "observedSpawnChannels": [
+      "sinxzyn"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "sinxzyn",
+        "messageAt": 1796520015256,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
+    "observedRatMessages": [
+      {
+        "channel": "sinxzyn",
+        "kind": "rattata-message",
+        "messageAt": 1796520015256,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "sinxzyn",
+        "kind": "spawn",
+        "messageAt": 1796520015256,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "monitorMs": 1440000,
     "hasChatToken": true,
     "tokenLogin": "selflessbot",
@@ -94,25 +117,25 @@
     "error": ""
   },
   "latest": {
-    "channel": "indypereira",
-    "lastMessageAt": 1796516262201,
-    "expectedNextAt": 1796517522201,
+    "channel": "sinxzyn",
+    "lastMessageAt": 1796520015256,
+    "expectedNextAt": 1796521275256,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-05T22:47:30Z",
+    "streamStartedAt": "2026-12-05T21:47:10Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1796516262297,
-    "persistedAt": 1796517758538
+    "updatedAt": 1796520015353,
+    "persistedAt": 1796520015353
   },
   "timers": {
-    "indypereira": {
-      "channel": "indypereira",
-      "lastMessageAt": 1796516262201,
-      "expectedNextAt": 1796517522201,
+    "sinxzyn": {
+      "channel": "sinxzyn",
+      "lastMessageAt": 1796520015256,
+      "expectedNextAt": 1796521275256,
       "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-      "streamStartedAt": "2026-12-05T22:47:30Z",
+      "streamStartedAt": "2026-12-05T21:47:10Z",
       "source": "github-action-chat-spawn",
-      "updatedAt": 1796516262297,
-      "persistedAt": 1796517758538
+      "updatedAt": 1796520015353,
+      "persistedAt": 1796520015353
     }
   }
 }
