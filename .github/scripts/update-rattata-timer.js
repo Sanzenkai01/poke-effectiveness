@@ -10,7 +10,8 @@ const TWITCH_TOKEN = (process.env.TWITCH_OAUTH_TOKEN || '')
   .trim()
   .replace(/^oauth:/i, '');
 const RAT_BOT_LOGIN = 'pstoryonline';
-const RAT_INTERVAL_MS = 20 * 60 * 1000;
+const RAT_INTERVAL_MS = 90 * 60 * 1000;
+const RAT_MIN_LIVE_AGE_MS = 90 * 60 * 1000;
 const RAT_SPAWN_EXPECTED_OFFSET_MS = 60 * 1000;
 const RAT_ESCAPE_EXPECTED_OFFSET_MS = 0;
 const RAT_CLOCK_SKEW_TOLERANCE_MS = 5 * 1000;
@@ -227,7 +228,12 @@ async function validateTwitchToken(){
   }
 }
 
-function getMonitorChannels(statusPayload){
+function hasMinimumLiveAge(startedAt, now = Date.now()){
+  const startedAtMs = Date.parse((startedAt || '').toString());
+  return Number.isFinite(startedAtMs) && startedAtMs <= now - RAT_MIN_LIVE_AGE_MS;
+}
+
+function getMonitorChannels(statusPayload, now = Date.now()){
   const entries = statusPayload?.streamers
     ? Object.values(statusPayload.streamers)
     : [];
@@ -239,7 +245,11 @@ function getMonitorChannels(statusPayload){
       isPstoryDrop: !!entry.isPstoryDrop,
       status: entry.status || ''
     }))
-    .filter(entry => entry.channel)
+    .filter(entry => (
+      entry.channel
+      && entry.status === 'online'
+      && hasMinimumLiveAge(entry.startedAt, now)
+    ))
     .sort((left, right) => {
       if(left.isPstoryDrop !== right.isPstoryDrop) return left.isPstoryDrop ? -1 : 1;
       if(left.status === 'online' && right.status !== 'online') return -1;
@@ -266,6 +276,7 @@ function createTimerSnapshot(channel, messageData, candidateByChannel, kind = 's
   const sentTimestamp = Number(messageData.tags?.['tmi-sent-ts'] || Date.now());
   const normalizedChannel = normalizeChannelName(channel);
   const candidate = candidateByChannel.get(normalizedChannel);
+  if(!candidate || !hasMinimumLiveAge(candidate.startedAt, sentTimestamp)) return null;
   const messageText = messageData.trailing || messageData.params?.[1] || '';
   const sourceKind = kind === 'escape' ? 'escape' : 'spawn';
   return normalizeTimerSnapshot(normalizedChannel, {
@@ -499,7 +510,16 @@ async function run(){
   });
 }
 
-run().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if(require.main === module){
+  run().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = {
+  RAT_INTERVAL_MS,
+  RAT_MIN_LIVE_AGE_MS,
+  getMonitorChannels,
+  hasMinimumLiveAge
+};

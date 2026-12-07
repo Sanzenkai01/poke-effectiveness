@@ -16996,7 +16996,8 @@ const TWITCH_CHAT_USERNAME = (window.POKE_TWITCH_CHAT_USERNAME || '').toString()
 const TWITCH_CHAT_USER_ID = (window.POKE_TWITCH_CHAT_USER_ID || '').toString().trim();
 const TWITCH_CHAT_OAUTH_TOKEN = (window.POKE_TWITCH_CHAT_OAUTH_TOKEN || window.POKE_TWITCH_CHAT_TOKEN || '').toString().trim();
 const STREAMER_RAT_BOT_LOGIN = 'pstoryonline';
-const STREAMER_RAT_INTERVAL_MS = 20 * 60 * 1000;
+const STREAMER_RAT_INTERVAL_MS = 90 * 60 * 1000;
+const STREAMER_RAT_MIN_LIVE_AGE_MS = 90 * 60 * 1000;
 const STREAMER_RAT_SPAWN_EXPECTED_OFFSET_MS = 60 * 1000;
 const STREAMER_RAT_ESCAPE_EXPECTED_OFFSET_MS = 0;
 const STREAMER_RAT_EXPECTED_OFFSET_MS = STREAMER_RAT_SPAWN_EXPECTED_OFFSET_MS;
@@ -17282,7 +17283,7 @@ function renderStaticRatSummary(containerEl, message, color = '#b6c2cf'){
 }
 
 function pickPreferredRatMonitorInfo(candidates){
-    const available = Array.from(candidates || []).filter(info => info?.isPstoryDrop);
+    const available = Array.from(candidates || []).filter(info => isEligibleStreamerRatLive(info));
     if(available.length === 0) return null;
 
     const candidatesWithTimer = available.filter(info =>
@@ -17296,12 +17297,18 @@ function pickPreferredRatMonitorInfo(candidates){
 }
 
 function createRatMonitorCandidate(name, info){
-    if(info?.status !== 'online' || !info?.isPstoryDrop) return null;
+    if(!isEligibleStreamerRatLive(info)) return null;
     return {
         name,
         startedAt: info.startedAt || '',
         isPstoryDrop: true
     };
+}
+
+function isEligibleStreamerRatLive(info, now = Date.now()){
+    if(info?.status !== 'online' || !info?.isPstoryDrop) return false;
+    const startedAtMs = Date.parse((info.startedAt || '').toString());
+    return Number.isFinite(startedAtMs) && startedAtMs <= now - STREAMER_RAT_MIN_LIVE_AGE_MS;
 }
 
 function setGlobalRatMonitorTarget(target){
@@ -17321,7 +17328,7 @@ function syncGlobalRatSummary(){
 
     const emptyMessage = globalRatMonitorTotalPstoryOnline === 0
         ? 'Sem live de PStory online para acompanhar o Rattata.'
-        : 'Nenhuma live com DROP:ON confirmada para monitorar o Rattata.';
+        : 'Nenhuma live com DROP:ON aberta há pelo menos 1h30 para monitorar o Rattata.';
     globalRatSummaryCleanup = mountRatSummaryIntoContainer(
         siteRatSummary,
         globalRatMonitorSelectedInfo,
@@ -17356,11 +17363,15 @@ function getPreferredRatMonitorInfoFromTimerState(){
         if(!normalizedState?.lastMessageAt) return;
         const name = STREAMERS.find(entry => normalizeStreamerChannelName(entry) === normalizedState.channel)
             || normalizedState.channel;
+        const statusInfo = getCachedStreamerStatusSnapshot(name);
+        if(!isEligibleStreamerRatLive(statusInfo)) return;
+        const currentState = getStreamerRatTimerState(name, statusInfo.startedAt);
+        if(!currentState) return;
         timerCandidates.push({
             name,
-            startedAt: normalizedState.streamStartedAt || '',
+            startedAt: statusInfo.startedAt,
             isPstoryDrop: true,
-            updatedAt: Number(normalizedState.updatedAt || 0)
+            updatedAt: Number(currentState.updatedAt || 0)
         });
     });
 
@@ -17762,7 +17773,7 @@ function getStreamerRatTimerState(channel, startedAt = ''){
 
     const startedAtMs = startedAt ? Date.parse(startedAt) : NaN;
     const cachedStartedAtMs = normalizedState.streamStartedAt ? Date.parse(normalizedState.streamStartedAt) : NaN;
-    if(Number.isFinite(startedAtMs) && Number.isFinite(cachedStartedAtMs) && Math.abs(cachedStartedAtMs - startedAtMs) > 1000){
+    if(Number.isFinite(startedAtMs) && (!Number.isFinite(cachedStartedAtMs) || Math.abs(cachedStartedAtMs - startedAtMs) > 1000)){
         streamerRatTimerState.delete(normalizedChannel);
         persistStreamerRatTimerState();
         return null;
@@ -18353,11 +18364,13 @@ function createStreamerRatChatMonitor(){
         if(!channel || !isStreamerRatTimerStartMessage(message)) return;
 
         const sentTimestamp = Number(messageData.tags?.['tmi-sent-ts'] || Date.now());
+        const statusInfo = getCachedStreamerStatusSnapshot(channel);
+        if(!isEligibleStreamerRatLive(statusInfo, sentTimestamp)) return;
         const source = isStreamerRatCooldownStartMessage(message) ? 'live-escape' : 'live-spawn';
         setStreamerRatTimerState(channel, {
             lastMessageAt: sentTimestamp,
             lastMessageText: message,
-            streamStartedAt: getCachedStreamerStatusSnapshot(channel)?.startedAt || '',
+            streamStartedAt: statusInfo.startedAt,
             source,
             updatedAt: Date.now()
         });
