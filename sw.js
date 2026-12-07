@@ -6,7 +6,7 @@ const APP_SHELL = [
   new URL('./app.html?v=20261130-remove-pages-keep-shared-map-v1', self.registration.scope).toString(),
   new URL('./styles.css?v=20261119-team-builder-tier-badge-v1', self.registration.scope).toString(),
   new URL('./wiki-theme.css?v=20261119-wiki-official-link-v1', self.registration.scope).toString(),
-  new URL('./script.js?v=20261130-remove-pages-keep-shared-map-v1', self.registration.scope).toString(),
+  new URL('./script.js?v=20261207-preace-boost-stone-tags-v1', self.registration.scope).toString(),
   ...[
     'ancient_stone.gif', 'brave_stone.png', 'berryjuice.png', 'bug-gem.png', 'card.png',
     'cocoon_stone.gif', 'dark-gem.png', 'darkness_stone.png', 'dragon_stone.gif',
