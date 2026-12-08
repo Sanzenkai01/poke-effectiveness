@@ -1,30 +1,47 @@
 {
-  "updatedAt": "2026-12-08T03:49:15.049Z",
+  "updatedAt": "2026-12-08T04:06:59.532Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-08T03:25:14.980Z",
-    "endedAt": "2026-12-08T03:49:15.049Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-08T03:49:47.472Z",
+    "endedAt": "2026-12-08T04:06:59.532Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "dragonslayerpiva",
       "sinxzyn",
-      "fernandoalcatraz"
+      "fernandoalcatraz",
+      "xdaren_"
     ],
     "pstoryDropChannels": [
       "dragonslayerpiva",
       "sinxzyn"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedChannels": [
+      "dragonslayerpiva"
+    ],
+    "observedSpawnChannels": [
+      "dragonslayerpiva"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "dragonslayerpiva",
+        "messageAt": 1796702819440,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "sinxzyn",
+        "channel": "dragonslayerpiva",
         "kind": "rattata-message",
-        "messageAt": 1796700378300,
-        "messageText": "A batalha contra o Rattata acabou! Valeu pela participação!"
+        "messageAt": 1796702819440,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "dragonslayerpiva",
+        "kind": "spawn",
+        "messageAt": 1796702819440,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
       }
     ],
     "monitorMs": 1440000,
@@ -75,16 +92,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "sinxzyn",
-    "lastMessageAt": 1796700277699,
-    "expectedNextAt": 1796705737699,
+    "channel": "dragonslayerpiva",
+    "lastMessageAt": 1796702819440,
+    "expectedNextAt": 1796708279440,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-07T21:22:25Z",
+    "streamStartedAt": "2026-12-07T02:22:35Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1796700277800,
-    "persistedAt": 1796700314979
+    "updatedAt": 1796702819531,
+    "persistedAt": 1796702819531
   },
   "timers": {
+    "dragonslayerpiva": {
+      "channel": "dragonslayerpiva",
+      "lastMessageAt": 1796702819440,
+      "expectedNextAt": 1796708279440,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-07T02:22:35Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1796702819531,
+      "persistedAt": 1796702819531
+    },
     "sinxzyn": {
       "channel": "sinxzyn",
       "lastMessageAt": 1796700277699,
@@ -93,17 +120,7 @@
       "streamStartedAt": "2026-12-07T21:22:25Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1796700277800,
-      "persistedAt": 1796700314979
-    },
-    "dragonslayerpiva": {
-      "channel": "dragonslayerpiva",
-      "lastMessageAt": 1796697408013,
-      "expectedNextAt": 1796702868013,
-      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-      "streamStartedAt": "2026-12-07T02:22:35Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1796697408117,
-      "persistedAt": 1796700314979
+      "persistedAt": 1796701787472
     },
     "cafeina54": {
       "channel": "cafeina54",
@@ -113,7 +130,7 @@
       "streamStartedAt": "2026-12-07T21:22:37Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1796694781828,
-      "persistedAt": 1796700314979
+      "persistedAt": 1796701787472
     }
   }
 }
