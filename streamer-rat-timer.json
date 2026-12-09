@@ -1,27 +1,49 @@
 {
-  "updatedAt": "2026-12-09T19:46:51.819Z",
+  "updatedAt": "2026-12-09T19:52:27.892Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-09T19:22:51.337Z",
-    "endedAt": "2026-12-09T19:46:51.819Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-09T19:47:22.394Z",
+    "endedAt": "2026-12-09T19:52:27.892Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "gordallink",
       "karlin_nara",
       "dragonslayerpiva",
-      "loxastv",
       "rinconnn"
     ],
     "pstoryDropChannels": [
       "gordallink",
       "karlin_nara"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
-    "observedRatMessages": [],
+    "observedChannels": [
+      "karlin_nara"
+    ],
+    "observedSpawnChannels": [
+      "karlin_nara"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "karlin_nara",
+        "messageAt": 1796845947796,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
+    "observedRatMessages": [
+      {
+        "channel": "karlin_nara",
+        "kind": "rattata-message",
+        "messageAt": 1796845947796,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "karlin_nara",
+        "kind": "spawn",
+        "messageAt": 1796845947796,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "monitorMs": 1440000,
     "hasChatToken": true,
     "tokenLogin": "selflessbot",
@@ -70,16 +92,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "gordallink",
-    "lastMessageAt": 1796842515735,
-    "expectedNextAt": 1796847975735,
+    "channel": "karlin_nara",
+    "lastMessageAt": 1796845947796,
+    "expectedNextAt": 1796851407796,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-09T15:54:50Z",
+    "streamStartedAt": "2026-12-09T13:51:36Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1796842515836,
-    "persistedAt": 1796844171337
+    "updatedAt": 1796845947892,
+    "persistedAt": 1796845947892
   },
   "timers": {
+    "karlin_nara": {
+      "channel": "karlin_nara",
+      "lastMessageAt": 1796845947796,
+      "expectedNextAt": 1796851407796,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-09T13:51:36Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1796845947892,
+      "persistedAt": 1796845947892
+    },
     "gordallink": {
       "channel": "gordallink",
       "lastMessageAt": 1796842515735,
@@ -88,7 +120,7 @@
       "streamStartedAt": "2026-12-09T15:54:50Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1796842515836,
-      "persistedAt": 1796844171337
+      "persistedAt": 1796845642391
     },
     "zsales33": {
       "channel": "zsales33",
@@ -98,17 +130,7 @@
       "streamStartedAt": "2026-12-09T10:46:57Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1796840313147,
-      "persistedAt": 1796844171337
-    },
-    "karlin_nara": {
-      "channel": "karlin_nara",
-      "lastMessageAt": 1796835126842,
-      "expectedNextAt": 1796840586842,
-      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-      "streamStartedAt": "2026-12-09T13:51:36Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1796835126934,
-      "persistedAt": 1796844171337
+      "persistedAt": 1796845642391
     }
   }
 }
