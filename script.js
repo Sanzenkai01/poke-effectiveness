@@ -361,7 +361,7 @@ const PANEL_FRAGMENT_VERSIONS = Object.freeze({
     'police-operation': '20261023-police-operation-v1',
     'trainer-plus': '20261023-trainer-plus-v3',
     'fusao-de-held': '20261023-secondary-held-search-v1',
-    helds: '20261022-held-secondary-catalog-v1'
+    helds: '20261209-gem-secondary-descriptions-v1'
 });
 const panelFragmentLoadPromises = new Map();
 let interactiveMapAssetsLoadPromise = null;
