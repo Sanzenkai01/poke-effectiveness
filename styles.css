@@ -16953,6 +16953,15 @@ body.sidebar-open .app-sidebar::-webkit-scrollbar {
   gap: 0.4rem;
 }
 
+.pokemon-sync-ex-tooltip__step.is-current {
+  margin: -0.12rem -0.18rem;
+  padding: 0.12rem 0.18rem;
+  border: 1px solid color-mix(in srgb, var(--sync-ex-accent) 68%, transparent);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--sync-ex-accent) 12%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sync-ex-accent) 12%, transparent);
+}
+
 .pokemon-sync-ex-tooltip__tier-marker {
   display: grid;
   width: 1.5rem;
@@ -16964,6 +16973,13 @@ body.sidebar-open .app-sidebar::-webkit-scrollbar {
   color: #f4f7fa;
   font-size: 0.66rem;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.pokemon-sync-ex-tooltip__step.is-current .pokemon-sync-ex-tooltip__tier-marker {
+  border-color: var(--sync-ex-accent);
+  background: var(--sync-ex-accent);
+  color: #101823;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--sync-ex-accent) 48%, transparent);
 }
 
 .pokemon-sync-ex-tooltip__bonuses {
@@ -17001,6 +17017,14 @@ body.sidebar-open .app-sidebar::-webkit-scrollbar {
   border-color: rgba(209, 155, 255, 0.17);
   background: rgba(209, 155, 255, 0.1);
   color: #dfbaff;
+}
+
+.pokemon-sync-ex-tooltip__bonus.is-current {
+  border-color: var(--sync-ex-accent);
+  background: color-mix(in srgb, var(--sync-ex-accent) 22%, #182434);
+  color: #fff;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--sync-ex-accent) 32%, transparent);
+  font-weight: 900;
 }
 
 .pokemon-sync-ex-tooltip__connector {

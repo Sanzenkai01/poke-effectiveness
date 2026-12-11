@@ -26480,10 +26480,11 @@ function createPokemonFieldCard(label, value){
     return card;
 }
 
-function createPokemonSyncExTooltip(badge, roleKey){
+function createPokemonSyncExTooltip(badge, roleKey, currentTier = ''){
     const tiers = POKEMON_TIER_SYNC_EX_BONUS_BY_ROLE[roleKey];
     if(!tiers) return;
 
+    const normalizedCurrentTier = String(currentTier || '').trim().toUpperCase();
     const roleLabel = formatPokemonRoleLabel(getPokemonRoleInfo(roleKey).label);
     const stats = [
         { key: 'vitality', label: 'Vitality' },
@@ -26532,8 +26533,14 @@ function createPokemonSyncExTooltip(badge, roleKey){
         Object.entries(tiers).forEach(([tier, values], tierIndex) => {
             const step = document.createElement('span');
             step.className = 'pokemon-sync-ex-tooltip__step';
+            if(tier === normalizedCurrentTier){
+                step.classList.add('is-current');
+            }
             step.setAttribute('role', 'group');
-            step.setAttribute('aria-label', `Tier ${tier}`);
+            step.setAttribute(
+                'aria-label',
+                tier === normalizedCurrentTier ? `Tier ${tier}, tier atual deste Pokémon` : `Tier ${tier}`
+            );
 
             const tierMarker = document.createElement('strong');
             tierMarker.className = 'pokemon-sync-ex-tooltip__tier-marker';
@@ -26546,9 +26553,12 @@ function createPokemonSyncExTooltip(badge, roleKey){
                 bonus.className = 'pokemon-sync-ex-tooltip__bonus';
                 bonus.dataset.stat = stats[statIndex].key;
                 bonus.dataset.bonus = value === null ? 'none' : 'present';
+                if(tier === normalizedCurrentTier && value !== null){
+                    bonus.classList.add('is-current');
+                }
                 bonus.setAttribute(
                     'aria-label',
-                    `${stats[statIndex].label}: ${value === null ? 'sem bônus' : `${value}%`}`
+                    `${stats[statIndex].label}: ${value === null ? 'sem bônus' : `${value}%`}${tier === normalizedCurrentTier && value !== null ? ', bônus atual deste Pokémon' : ''}`
                 );
                 bonus.textContent = value === null ? '–' : `${value}%`;
                 bonusList.appendChild(bonus);
@@ -26607,7 +26617,7 @@ function createPokemonSyncExTooltip(badge, roleKey){
 }
 
 function createPokemonRoleBadge(roleValue, options = {}){
-    const { compact = false, modal = false } = options;
+    const { compact = false, modal = false, currentTier = '' } = options;
     const roleInfo = typeof roleValue === 'object' && roleValue
         ? roleValue
         : getPokemonRoleInfo(roleValue);
@@ -26616,7 +26626,7 @@ function createPokemonRoleBadge(roleValue, options = {}){
     if(compact) badge.classList.add('pokemon-role-badge--compact');
     if(modal) badge.classList.add('pokemon-role-badge--modal');
     badge.dataset.role = roleInfo.key || 'unknown';
-    createPokemonSyncExTooltip(badge, normalizePokemonRoleKey(roleInfo.key));
+    createPokemonSyncExTooltip(badge, normalizePokemonRoleKey(roleInfo.key), currentTier);
 
     const icon = document.createElement('img');
     icon.className = 'pokemon-role-badge__icon';
@@ -27619,7 +27629,10 @@ function renderPokemonCatalog(options = {}){
         headerActions.className = 'pokemon-entry-card__header-actions';
         headerActions.appendChild(createPokemonRespawnMapButton(entry));
         if(hasRole){
-            headerActions.appendChild(createPokemonRoleBadge({ key: entry.roleKey, label: entry.role }, { compact: true }));
+            headerActions.appendChild(createPokemonRoleBadge(
+                { key: entry.roleKey, label: entry.role },
+                { compact: true, currentTier: entry.tier }
+            ));
         }
         header.append(titleWrap, headerActions);
 
@@ -28354,7 +28367,10 @@ function renderPokemonDetailsModal(entry){
             metaFragment.appendChild(createPokemonTypeToken(entry.type2, { labelPrefix: 'Tipo 2 • ' }));
         }
         if(hasRole){
-            metaFragment.appendChild(createPokemonRoleBadge({ key: entry.roleKey, label: entry.role }, { modal: true }));
+            metaFragment.appendChild(createPokemonRoleBadge(
+                { key: entry.roleKey, label: entry.role },
+                { modal: true, currentTier: entry.tier }
+            ));
         }
         metaFragment.appendChild(createPokemonTierBadge(entry.tier, entry.roleKey));
         const passiveBadge = createPokemonPassiveBadge(entry);
