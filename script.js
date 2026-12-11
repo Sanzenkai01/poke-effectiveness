@@ -478,7 +478,7 @@ const APP_ROUTE_ALIASES = {
 };
 let initialRouteApplied = false;
 const POKEMON_CATALOG_URL = 'pokemons/pokemons.json?v=20261208-pre-ace-evolutions-v1';
-const POKEMON_MEGA_CATALOG_URL = 'pokemons/mega-pokemons.json?v=20261211-new-megas-v1';
+const POKEMON_MEGA_CATALOG_URL = 'pokemons/mega-pokemons.json?v=20261211-mega-images-v1';
 const POKEMON_GENERATION_MAP_URL = 'pokemons/generations.json?v=20260808a';
 const POKEMON_POKEDEX_MAP_URL = 'pokemons/pokedex.json?v=20261030-ace-pokemon-trio-v1';
 const POKEMON_LOOTS_URL = 'pokemons/pokemon-loots.json?v=20261108-pokemon-loot-section-v3';
