@@ -1,31 +1,47 @@
 {
-  "updatedAt": "2026-12-12T17:57:43.902Z",
+  "updatedAt": "2026-12-12T18:14:39.938Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-12T17:33:43.434Z",
-    "endedAt": "2026-12-12T17:57:43.902Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-12T17:58:15.362Z",
+    "endedAt": "2026-12-12T18:14:39.938Z",
+    "reason": "rat-found",
     "candidateChannels": [
-      "gordallink",
+      "karlin_nara",
       "nazgulplayer",
       "dragonslayerpiva",
       "nekouislive"
     ],
     "pstoryDropChannels": [
-      "gordallink",
+      "karlin_nara",
       "nazgulplayer"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedChannels": [
+      "nazgulplayer"
+    ],
+    "observedSpawnChannels": [
+      "nazgulplayer"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "nazgulplayer",
+        "messageAt": 1797099279871,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "gordallink",
+        "channel": "nazgulplayer",
         "kind": "rattata-message",
-        "messageAt": 1797096906558,
-        "messageText": "A batalha contra o Rattata acabou! Valeu pela participação!"
+        "messageAt": 1797099279871,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "nazgulplayer",
+        "kind": "spawn",
+        "messageAt": 1797099279871,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
       }
     ],
     "monitorMs": 1440000,
@@ -76,16 +92,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "gordallink",
-    "lastMessageAt": 1797096797361,
-    "expectedNextAt": 1797102257361,
+    "channel": "nazgulplayer",
+    "lastMessageAt": 1797099279871,
+    "expectedNextAt": 1797104739871,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-12T12:43:45Z",
+    "streamStartedAt": "2026-12-12T13:44:03Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1797096797444,
-    "persistedAt": 1797096823433
+    "updatedAt": 1797099279938,
+    "persistedAt": 1797099279938
   },
   "timers": {
+    "nazgulplayer": {
+      "channel": "nazgulplayer",
+      "lastMessageAt": 1797099279871,
+      "expectedNextAt": 1797104739871,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-12T13:44:03Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1797099279938,
+      "persistedAt": 1797099279938
+    },
     "gordallink": {
       "channel": "gordallink",
       "lastMessageAt": 1797096797361,
@@ -94,17 +120,7 @@
       "streamStartedAt": "2026-12-12T12:43:45Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797096797444,
-      "persistedAt": 1797096823433
-    },
-    "nazgulplayer": {
-      "channel": "nazgulplayer",
-      "lastMessageAt": 1797093865499,
-      "expectedNextAt": 1797099325499,
-      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-      "streamStartedAt": "2026-12-12T13:44:03Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1797093865592,
-      "persistedAt": 1797096823433
+      "persistedAt": 1797098295362
     },
     "zsales33": {
       "channel": "zsales33",
@@ -114,7 +130,7 @@
       "streamStartedAt": "2026-12-12T12:46:58Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797090455459,
-      "persistedAt": 1797096823433
+      "persistedAt": 1797098295362
     }
   }
 }
