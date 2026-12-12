@@ -30,6 +30,7 @@
         { name: 'xdaren_' },
         { name: 'alasta_sz'},
         { name: 'putissimopvp'},
+        { name: 'nekouislive'},
     ];
 
     function normalizeStreamerChannelName(name){
