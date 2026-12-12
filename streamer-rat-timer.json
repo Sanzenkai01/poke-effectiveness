@@ -1,26 +1,48 @@
 {
-  "updatedAt": "2026-12-12T20:41:03.841Z",
+  "updatedAt": "2026-12-12T20:46:57.117Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-12T20:17:03.454Z",
-    "endedAt": "2026-12-12T20:41:03.841Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-12T20:41:33.122Z",
+    "endedAt": "2026-12-12T20:46:57.117Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "indypereira",
       "karlin_nara",
-      "dragonslayerpiva",
-      "nekouislive"
+      "dragonslayerpiva"
     ],
     "pstoryDropChannels": [
       "indypereira",
       "karlin_nara"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
-    "observedRatMessages": [],
+    "observedChannels": [
+      "karlin_nara"
+    ],
+    "observedSpawnChannels": [
+      "karlin_nara"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "karlin_nara",
+        "messageAt": 1797108417009,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
+    "observedRatMessages": [
+      {
+        "channel": "karlin_nara",
+        "kind": "rattata-message",
+        "messageAt": 1797108417009,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "karlin_nara",
+        "kind": "spawn",
+        "messageAt": 1797108417009,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "monitorMs": 1440000,
     "hasChatToken": true,
     "tokenLogin": "selflessbot",
@@ -69,16 +91,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "indypereira",
-    "lastMessageAt": 1797105128895,
-    "expectedNextAt": 1797110588895,
+    "channel": "karlin_nara",
+    "lastMessageAt": 1797108417009,
+    "expectedNextAt": 1797113877009,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-12T16:51:50Z",
+    "streamStartedAt": "2026-12-12T16:16:27Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1797105128977,
-    "persistedAt": 1797106623454
+    "updatedAt": 1797108417117,
+    "persistedAt": 1797108417117
   },
   "timers": {
+    "karlin_nara": {
+      "channel": "karlin_nara",
+      "lastMessageAt": 1797108417009,
+      "expectedNextAt": 1797113877009,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-12T16:16:27Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1797108417117,
+      "persistedAt": 1797108417117
+    },
     "indypereira": {
       "channel": "indypereira",
       "lastMessageAt": 1797105128895,
@@ -87,7 +119,7 @@
       "streamStartedAt": "2026-12-12T16:51:50Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797105128977,
-      "persistedAt": 1797106623454
+      "persistedAt": 1797108093121
     },
     "nazgulplayer": {
       "channel": "nazgulplayer",
@@ -97,17 +129,7 @@
       "streamStartedAt": "2026-12-12T13:44:03Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797099279938,
-      "persistedAt": 1797106623454
-    },
-    "gordallink": {
-      "channel": "gordallink",
-      "lastMessageAt": 1797096797361,
-      "expectedNextAt": 1797102257361,
-      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-      "streamStartedAt": "2026-12-12T12:43:45Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1797096797444,
-      "persistedAt": 1797106623454
+      "persistedAt": 1797108093121
     }
   }
 }
