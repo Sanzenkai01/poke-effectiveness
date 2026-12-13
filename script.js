@@ -361,7 +361,7 @@ const PANEL_FRAGMENT_VERSIONS = Object.freeze({
     'police-operation': '20261023-police-operation-v1',
     'trainer-plus': '20261023-trainer-plus-v3',
     'fusao-de-held': '20261023-secondary-held-search-v1',
-    helds: '20261209-gem-secondary-descriptions-v1'
+    helds: '20261212-type-held-descriptions-v1'
 });
 const panelFragmentLoadPromises = new Map();
 let interactiveMapAssetsLoadPromise = null;
@@ -7459,6 +7459,47 @@ const TYPE_UI_COLORS = Object.freeze({
     rock: '#B6A136', ghost: '#735797', dragon: '#6F35FC', dark: '#705746',
     steel: '#B7B7CE', fairy: '#D685AD'
 });
+const TYPE_TEXT_COLOR_OVERRIDES = Object.freeze({
+    fighting: '#E85D59',
+    poison: '#D464D1',
+    ghost: '#AF91E8',
+    dragon: '#AB91FF',
+    dark: '#B08E78'
+});
+const TYPE_TEXT_ALIASES = Object.freeze({
+    normal: ['normal'],
+    fire: ['fire', 'fogo'],
+    water: ['water', 'água', 'agua'],
+    electric: ['electric', 'elétrico', 'eletrico', 'elétricos', 'eletricos'],
+    grass: ['grass', 'grama'],
+    ice: ['ice', 'gelo'],
+    fighting: ['fighting', 'lutador', 'lutadores'],
+    poison: ['poison', 'veneno', 'venenoso', 'venenosa', 'venenosos', 'venenosas'],
+    ground: ['ground', 'terra'],
+    flying: ['flying', 'voador', 'voadora', 'voadores', 'voadoras'],
+    psychic: ['psychic', 'psíquico', 'psiquico', 'psíquicos', 'psiquicos'],
+    bug: ['bug', 'insect', 'inseto', 'insetos'],
+    rock: ['rock', 'pedra'],
+    ghost: ['ghost', 'fantasma', 'fantasmas'],
+    dragon: ['dragon', 'dragão', 'dragao', 'dragões', 'dragoes'],
+    dark: ['dark', 'noturno', 'noturna', 'noturnos', 'noturnas'],
+    steel: ['steel', 'metal'],
+    fairy: ['fairy', 'fada', 'fadas']
+});
+const TYPE_TEXT_ALIAS_LOOKUP = new Map(
+    Object.entries(TYPE_TEXT_ALIASES).flatMap(([type, aliases]) =>
+        aliases.map(alias => [alias.toLowerCase(), type])
+    )
+);
+const TYPE_TEXT_PATTERN = new RegExp(
+    `(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])(${Array.from(TYPE_TEXT_ALIAS_LOOKUP.keys())
+        .sort((a, b) => b.length - a.length)
+        .map(alias => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('|')})(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9_])`,
+    'gi'
+);
+const TYPE_TEXT_CONTEXT_PATTERN = /\b(?:tipo|tipos|type|types|moveset|tipagem|tipagens|elemento|elementos)\b/i;
+const TYPE_TEXT_BLOCK_SELECTOR = 'p, li, label, button, small, em, h1, h2, h3, h4, h5, h6, td, th, dt, dd, figcaption';
 
 function hexToRgb(hex){
     if(!hex) return '255,255,255';
@@ -7488,6 +7529,78 @@ function setTypeToneVariables(node, type){
     const color = getTypeColor(normalizedType);
     node.style.setProperty('--type-color', color);
     node.style.setProperty('--type-color-rgb', hexToRgb(color));
+}
+
+function decorateTypeMentions(root){
+    if(!root || !document.body) return;
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    if(root.nodeType === Node.TEXT_NODE) textNodes.push(root);
+    while(walker.nextNode()) textNodes.push(walker.currentNode);
+
+    textNodes.forEach(textNode => {
+        const parent = textNode.parentElement;
+        if(!parent || parent.closest('.type-text-color, script, style, noscript, textarea, input, [aria-hidden="true"]')) return;
+
+        const contextElement = parent.closest(TYPE_TEXT_BLOCK_SELECTOR) || parent;
+        const contextText = [
+            contextElement.textContent || '',
+            typeof contextElement.className === 'string' ? contextElement.className : '',
+            contextElement.getAttribute('aria-label') || ''
+        ].join(' ');
+        if(!TYPE_TEXT_CONTEXT_PATTERN.test(contextText)) return;
+
+        const text = textNode.nodeValue || '';
+        TYPE_TEXT_PATTERN.lastIndex = 0;
+        let match;
+        let lastIndex = 0;
+        let hasMatch = false;
+        const fragment = document.createDocumentFragment();
+
+        while((match = TYPE_TEXT_PATTERN.exec(text))){
+            const type = TYPE_TEXT_ALIAS_LOOKUP.get(match[2].toLowerCase());
+            if(!type) continue;
+
+            const typeStart = match.index + match[1].length;
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex, typeStart)));
+            const typeLabel = document.createElement('span');
+            typeLabel.className = 'type-text-color';
+            typeLabel.dataset.type = type;
+            setTypeToneVariables(typeLabel, type);
+            if(TYPE_TEXT_COLOR_OVERRIDES[type]){
+                typeLabel.style.setProperty('--type-color', TYPE_TEXT_COLOR_OVERRIDES[type]);
+            }
+            typeLabel.textContent = match[2];
+            fragment.appendChild(typeLabel);
+            lastIndex = typeStart + match[2].length;
+            hasMatch = true;
+        }
+
+        if(!hasMatch) return;
+        fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+        textNode.replaceWith(fragment);
+    });
+}
+
+function initTypeMentionColoring(){
+    if(!document.body) return;
+    decorateTypeMentions(document.body);
+
+    const observer = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+            if(mutation.type === 'characterData'){
+                decorateTypeMentions(mutation.target);
+                return;
+            }
+            mutation.addedNodes.forEach(node => {
+                if(node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE){
+                    decorateTypeMentions(node);
+                }
+            });
+        });
+    });
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
 }
 
 function formatTypeMultiplierValue(multiplier){
@@ -28816,5 +28929,7 @@ function initTrainingVideo(){
         });
     });
 }
+
+initTypeMentionColoring();
 
 // Recurso de Pascoa removido

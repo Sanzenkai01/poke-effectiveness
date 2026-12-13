@@ -17542,6 +17542,11 @@ body.sidebar-open .app-sidebar::-webkit-scrollbar {
   object-fit: contain;
 }
 
+.type-text-color {
+  color: var(--type-color, inherit);
+  font-weight: 600;
+}
+
 /* Ajuste especifico para celular: manter icones de Moveset de Chloe na coluna direita e subir levemente */
 @media (max-width: 520px) {
   .pokemon-entry-card[data-pokemon-id="chloes-eevee"] .pokemon-entry-card__sections .pokemon-entry-card__block:last-child .pokemon-entry-card__label {
