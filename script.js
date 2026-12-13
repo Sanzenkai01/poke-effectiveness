@@ -7570,6 +7570,7 @@ function decorateTypeMentions(root){
             setTypeToneVariables(typeLabel, type);
             if(TYPE_TEXT_COLOR_OVERRIDES[type]){
                 typeLabel.style.setProperty('--type-color', TYPE_TEXT_COLOR_OVERRIDES[type]);
+                typeLabel.style.setProperty('--type-color-rgb', hexToRgb(TYPE_TEXT_COLOR_OVERRIDES[type]));
             }
             typeLabel.textContent = match[2];
             fragment.appendChild(typeLabel);
