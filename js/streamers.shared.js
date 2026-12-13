@@ -31,6 +31,7 @@
         { name: 'alasta_sz'},
         { name: 'putissimopvp'},
         { name: 'nekouislive'},
+        { name: 'corbelari'}
     ];
 
     function normalizeStreamerChannelName(name){
