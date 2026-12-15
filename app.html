@@ -166,7 +166,7 @@
         }
       })();
     </script>
-  <link rel="stylesheet" href="styles.css?v=20261212-type-text-effects-v1">
+  <link rel="stylesheet" href="styles.css?v=20261215-deprecation-wiki-option-v1">
   <link rel="stylesheet" href="wiki-theme.css?v=20261119-wiki-official-link-v1">
     <link rel="manifest" href="manifest.json">
 </head>
@@ -902,6 +902,70 @@
     </div>
 
 
+    <div id="deprecation-modal" class="modal deprecation-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deprecation-modal-title" aria-describedby="deprecation-modal-description deprecation-modal-update-note">
+    <div class="modal-content deprecation-modal__content" role="document">
+      <span class="deprecation-modal__eyebrow">Aviso importante</span>
+      <h2 id="deprecation-modal-title">Este site foi descontinuado</h2>
+      <p id="deprecation-modal-description">
+        Para continuar acessando os recursos do PStory, utilize o novo site
+        <strong>PStory Hub</strong>.
+      </p>
+      <p id="deprecation-modal-update-note" class="deprecation-modal__update-note">
+        Última atualização:
+        <time datetime="2026-12-15">15/12/2026</time>. Este site não receberá novas atualizações.
+      </p>
+      <div class="deprecation-modal__actions">
+        <a class="deprecation-modal__primary" href="https://pstoryhub.com.br/" rel="noopener noreferrer">
+          Acessar PStory Hub
+        </a>
+        <a class="deprecation-modal__secondary" href="https://wiki.pstoryonline.com/Main_Page" target="_blank" rel="noopener noreferrer">
+          Acessar WikiPStory
+        </a>
+        <button class="deprecation-modal__close" type="button">Continuar aqui</button>
+      </div>
+    </div>
+    </div>
+
+    <script>
+    (function () {
+      var modal = document.getElementById('deprecation-modal');
+      if (!modal) return;
+
+      var closeButton = modal.querySelector('.deprecation-modal__close');
+      var previousFocus = null;
+
+      function closeModal() {
+        if (modal.getAttribute('aria-hidden') === 'true') return;
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (previousFocus && typeof previousFocus.focus === 'function') {
+          try { previousFocus.focus({ preventScroll: true }); } catch (error) {}
+        }
+      }
+
+      function openModal() {
+        previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        if (closeButton) {
+          try { closeButton.focus({ preventScroll: true }); } catch (error) {}
+        }
+      }
+
+      closeButton?.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeModal();
+      });
+
+      window.addEventListener('load', function () {
+        window.setTimeout(openModal, 420);
+      }, { once: true });
+    })();
+    </script>
+
     <footer class="main-footer">
       <a
         class="footer-discord-link footer-discord-link-left"
@@ -915,7 +979,7 @@
       </a>
       <div class="footer-credits">
         Desenvolvido por Liniko<br>
-        Build v1312 - 2026
+        Build v1315 - 2026
       </div>
       <a
         class="footer-discord-link footer-discord-link-right"

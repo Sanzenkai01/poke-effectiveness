@@ -3,8 +3,8 @@ let CACHE_NAME = `${CACHE_PREFIX}v1127`;
 const APP_SHELL = [
   new URL('./', self.registration.scope).toString(),
   new URL('./index.html', self.registration.scope).toString(),
-  new URL('./app.html?v=20261212-type-text-effects-v1', self.registration.scope).toString(),
-  new URL('./styles.css?v=20261212-type-text-effects-v1', self.registration.scope).toString(),
+  new URL('./app.html?v=20261215-deprecation-final-update-v1', self.registration.scope).toString(),
+  new URL('./styles.css?v=20261215-deprecation-wiki-option-v1', self.registration.scope).toString(),
   new URL('./wiki-theme.css?v=20261119-wiki-official-link-v1', self.registration.scope).toString(),
   new URL('./script.js?v=20261212-type-text-effects-v1', self.registration.scope).toString(),
   ...[

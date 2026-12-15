@@ -1,5 +1,5 @@
 (function(){
-    var APP_SHELL_VERSION = '20261212-type-text-effects-v1';
+    var APP_SHELL_VERSION = '20261215-deprecation-final-update-v1';
     var routeTab = String(document.documentElement.dataset.routeTab || '').trim();
     var appShellPath = String(document.documentElement.dataset.appShellPath || '../app.html').trim();
     var appUrl = new URL(appShellPath, window.location.href);
