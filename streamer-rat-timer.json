@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16T04:04:10.701Z",
+  "updatedAt": "2026-12-16T04:08:25.261Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-16T03:40:10.447Z",
-    "endedAt": "2026-12-16T04:04:10.701Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-16T04:04:36.159Z",
+    "endedAt": "2026-12-16T04:08:25.261Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "callmevitao_",
       "dragonslayerpiva",
@@ -19,15 +19,31 @@
       "dragonslayerpiva",
       "indypereira"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedChannels": [
+      "dragonslayerpiva"
+    ],
+    "observedSpawnChannels": [
+      "dragonslayerpiva"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "dragonslayerpiva",
+        "messageAt": 1797394105159,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "indypereira",
+        "channel": "dragonslayerpiva",
         "kind": "rattata-message",
-        "messageAt": 1797392487376,
-        "messageText": "A batalha contra o Rattata acabou! Valeu pela participação!"
+        "messageAt": 1797394105159,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "dragonslayerpiva",
+        "kind": "spawn",
+        "messageAt": 1797394105159,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
       }
     ],
     "monitorMs": 1440000,
@@ -78,16 +94,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "indypereira",
-    "lastMessageAt": 1797392382092,
-    "expectedNextAt": 1797397842092,
+    "channel": "dragonslayerpiva",
+    "lastMessageAt": 1797394105159,
+    "expectedNextAt": 1797399565159,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-16T00:39:28Z",
+    "streamStartedAt": "2026-12-16T01:08:06Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1797392382232,
-    "persistedAt": 1797392410446
+    "updatedAt": 1797394105261,
+    "persistedAt": 1797394105261
   },
   "timers": {
+    "dragonslayerpiva": {
+      "channel": "dragonslayerpiva",
+      "lastMessageAt": 1797394105159,
+      "expectedNextAt": 1797399565159,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-16T01:08:06Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1797394105261,
+      "persistedAt": 1797394105261
+    },
     "indypereira": {
       "channel": "indypereira",
       "lastMessageAt": 1797392382092,
@@ -96,7 +122,7 @@
       "streamStartedAt": "2026-12-16T00:39:28Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797392382232,
-      "persistedAt": 1797392410446
+      "persistedAt": 1797393876158
     }
   }
 }
