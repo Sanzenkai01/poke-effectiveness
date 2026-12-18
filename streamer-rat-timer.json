@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T03:22:48.987Z",
+  "updatedAt": "2026-12-18T03:28:16.287Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-18T02:58:48.664Z",
-    "endedAt": "2026-12-18T03:22:48.987Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-18T03:23:21.861Z",
+    "endedAt": "2026-12-18T03:28:16.287Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "dragonslayerpiva",
       "dudabatistas",
@@ -22,15 +22,31 @@
       "indypereira",
       "rinconnn"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedChannels": [
+      "rinconnn"
+    ],
+    "observedSpawnChannels": [
+      "rinconnn"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "rinconnn",
+        "messageAt": 1797564496194,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "indypereira",
+        "channel": "rinconnn",
         "kind": "rattata-message",
-        "messageAt": 1797562816293,
-        "messageText": "A batalha contra o Rattata acabou! Valeu pela participação!"
+        "messageAt": 1797564496194,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "rinconnn",
+        "kind": "spawn",
+        "messageAt": 1797564496194,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
       }
     ],
     "monitorMs": 1440000,
@@ -81,16 +97,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "indypereira",
-    "lastMessageAt": 1797562693486,
-    "expectedNextAt": 1797568153486,
+    "channel": "rinconnn",
+    "lastMessageAt": 1797564496194,
+    "expectedNextAt": 1797569956194,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-17T23:57:37Z",
+    "streamStartedAt": "2026-12-17T19:57:03Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1797562694811,
-    "persistedAt": 1797562728664
+    "updatedAt": 1797564496287,
+    "persistedAt": 1797564496287
   },
   "timers": {
+    "rinconnn": {
+      "channel": "rinconnn",
+      "lastMessageAt": 1797564496194,
+      "expectedNextAt": 1797569956194,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-17T19:57:03Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1797564496287,
+      "persistedAt": 1797564496287
+    },
     "indypereira": {
       "channel": "indypereira",
       "lastMessageAt": 1797562693486,
@@ -99,17 +125,7 @@
       "streamStartedAt": "2026-12-17T23:57:37Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797562694811,
-      "persistedAt": 1797562728664
-    },
-    "rinconnn": {
-      "channel": "rinconnn",
-      "lastMessageAt": 1797559074915,
-      "expectedNextAt": 1797564534915,
-      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-      "streamStartedAt": "2026-12-17T19:57:03Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1797559075055,
-      "persistedAt": 1797562728664
+      "persistedAt": 1797564201860
     },
     "sinxzyn": {
       "channel": "sinxzyn",
@@ -119,7 +135,7 @@
       "streamStartedAt": "2026-12-17T22:17:43Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797556714458,
-      "persistedAt": 1797562728664
+      "persistedAt": 1797564201860
     },
     "karlin_nara": {
       "channel": "karlin_nara",
@@ -129,7 +145,7 @@
       "streamStartedAt": "2026-12-17T20:27:16Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797555462152,
-      "persistedAt": 1797562728664
+      "persistedAt": 1797564201860
     }
   }
 }
