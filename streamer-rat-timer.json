@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22T02:45:31.862Z",
+  "updatedAt": "2026-12-22T02:49:02.841Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-22T02:21:31.635Z",
-    "endedAt": "2026-12-22T02:45:31.862Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-22T02:46:06.051Z",
+    "endedAt": "2026-12-22T02:49:02.841Z",
+    "reason": "rat-found",
     "candidateChannels": [
       "dragonslayerpiva",
       "indypereira",
@@ -20,15 +20,31 @@
       "indypereira",
       "nazgulplayer"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
+    "observedChannels": [
+      "nazgulplayer"
+    ],
+    "observedSpawnChannels": [
+      "nazgulplayer"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "nazgulplayer",
+        "messageAt": 1797907742743,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "observedRatMessages": [
       {
-        "channel": "dragonslayerpiva",
+        "channel": "nazgulplayer",
         "kind": "rattata-message",
-        "messageAt": 1797906091991,
-        "messageText": "A batalha contra o Rattata acabou! Valeu pela participação!"
+        "messageAt": 1797907742743,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "nazgulplayer",
+        "kind": "spawn",
+        "messageAt": 1797907742743,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
       }
     ],
     "monitorMs": 1440000,
@@ -79,16 +95,26 @@
     "error": ""
   },
   "latest": {
-    "channel": "indypereira",
-    "lastMessageAt": 1797903106904,
-    "expectedNextAt": 1797908566904,
+    "channel": "nazgulplayer",
+    "lastMessageAt": 1797907742743,
+    "expectedNextAt": 1797913202743,
     "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-    "streamStartedAt": "2026-12-21T22:31:11Z",
+    "streamStartedAt": "2026-12-21T22:18:30Z",
     "source": "github-action-chat-spawn",
-    "updatedAt": 1797903107011,
-    "persistedAt": 1797906091634
+    "updatedAt": 1797907742841,
+    "persistedAt": 1797907742841
   },
   "timers": {
+    "nazgulplayer": {
+      "channel": "nazgulplayer",
+      "lastMessageAt": 1797907742743,
+      "expectedNextAt": 1797913202743,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-21T22:18:30Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1797907742841,
+      "persistedAt": 1797907742841
+    },
     "indypereira": {
       "channel": "indypereira",
       "lastMessageAt": 1797903106904,
@@ -97,17 +123,7 @@
       "streamStartedAt": "2026-12-21T22:31:11Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797903107011,
-      "persistedAt": 1797906091634
-    },
-    "nazgulplayer": {
-      "channel": "nazgulplayer",
-      "lastMessageAt": 1797902335001,
-      "expectedNextAt": 1797907795001,
-      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
-      "streamStartedAt": "2026-12-21T22:18:30Z",
-      "source": "github-action-chat-spawn",
-      "updatedAt": 1797902335527,
-      "persistedAt": 1797906091634
+      "persistedAt": 1797907566051
     },
     "karlin_nara": {
       "channel": "karlin_nara",
@@ -117,7 +133,7 @@
       "streamStartedAt": "2026-12-21T15:04:11Z",
       "source": "github-action-chat-spawn",
       "updatedAt": 1797897967015,
-      "persistedAt": 1797906091634
+      "persistedAt": 1797907566051
     }
   }
 }
