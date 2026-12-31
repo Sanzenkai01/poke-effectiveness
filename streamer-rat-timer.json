@@ -1,22 +1,47 @@
 {
-  "updatedAt": "2026-12-31T13:04:15.775Z",
+  "updatedAt": "2026-12-31T13:16:17.659Z",
   "refreshMs": 2400000,
   "intervalMs": 5400000,
   "source": "github-action-twitch-chat",
   "monitor": {
-    "startedAt": "2026-12-31T12:40:15.279Z",
-    "endedAt": "2026-12-31T13:04:15.775Z",
-    "reason": "timeout",
+    "startedAt": "2026-12-31T13:04:45.748Z",
+    "endedAt": "2026-12-31T13:16:17.659Z",
+    "reason": "rat-found",
     "candidateChannels": [
-      "karlin_nara"
+      "karlin_nara",
+      "zsales33"
     ],
     "pstoryDropChannels": [
+      "karlin_nara",
+      "zsales33"
+    ],
+    "observedChannels": [
       "karlin_nara"
     ],
-    "observedChannels": [],
-    "observedSpawnChannels": [],
-    "observedSpawns": [],
-    "observedRatMessages": [],
+    "observedSpawnChannels": [
+      "karlin_nara"
+    ],
+    "observedSpawns": [
+      {
+        "channel": "karlin_nara",
+        "messageAt": 1798722977547,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
+    "observedRatMessages": [
+      {
+        "channel": "karlin_nara",
+        "kind": "rattata-message",
+        "messageAt": 1798722977547,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      },
+      {
+        "channel": "karlin_nara",
+        "kind": "spawn",
+        "messageAt": 1798722977547,
+        "messageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points."
+      }
+    ],
     "monitorMs": 1440000,
     "hasChatToken": true,
     "tokenLogin": "selflessbot",
@@ -64,6 +89,26 @@
     ],
     "error": ""
   },
-  "latest": null,
-  "timers": {}
+  "latest": {
+    "channel": "karlin_nara",
+    "lastMessageAt": 1798722977547,
+    "expectedNextAt": 1798728437547,
+    "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+    "streamStartedAt": "2026-12-31T10:16:00Z",
+    "source": "github-action-chat-spawn",
+    "updatedAt": 1798722977658,
+    "persistedAt": 1798722977658
+  },
+  "timers": {
+    "karlin_nara": {
+      "channel": "karlin_nara",
+      "lastMessageAt": 1798722977547,
+      "expectedNextAt": 1798728437547,
+      "lastMessageText": "⚡ Um Rattata selvagem apareceu! Digite !battle nos próximos 90s. Com a Twitch vinculada, a batalha vale até +20 Watch Points.",
+      "streamStartedAt": "2026-12-31T10:16:00Z",
+      "source": "github-action-chat-spawn",
+      "updatedAt": 1798722977658,
+      "persistedAt": 1798722977658
+    }
+  }
 }
